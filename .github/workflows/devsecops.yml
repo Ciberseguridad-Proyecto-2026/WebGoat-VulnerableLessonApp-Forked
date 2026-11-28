@@ -278,3 +278,92 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+
+  # ---------------------------------------------------------------------------
+  # dast - ZAP baseline contra la imagen construida en el job build
+  # Gate: falla solo si aparece una regla marcada FAIL en .zap/rules.tsv
+  # (zap-baseline.py -I: los WARN no bloquean; codigo 1 = FAIL, 3 = error).
+  # Solo se escanea la instancia propia levantada dentro del runner.
+  # ---------------------------------------------------------------------------
+  dast:
+    name: dast
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      # ZAP 2.17.0 (stable) fijado por digest
+      ZAP_IMAGE: ghcr.io/zaproxy/zaproxy@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af
+      TARGET_URL: http://webgoat:8080/WebGoat/login
+    steps:
+      - name: Checkout (para .zap/rules.tsv)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download image artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: webgoat-image
+
+      - name: Load image and start WebGoat
+        run: |
+          gunzip -c webgoat-image.tar.gz | docker load
+          docker network create zapnet
+          docker run -d --name webgoat --network zapnet \
+            -p 127.0.0.1:8080:8080 webgoat:ci
+
+      - name: Wait for /WebGoat/actuator/health
+        run: |
+          for i in $(seq 1 36); do
+            if curl -fsS http://127.0.0.1:8080/WebGoat/actuator/health | grep -q '"status":"UP"'; then
+              echo "WebGoat UP tras $((i * 5)) s"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::WebGoat no respondio UP en 180 s"
+          docker logs --tail 100 webgoat
+          exit 1
+
+      # Gate real: sin "|| true" ni continue-on-error.
+      - name: ZAP baseline (gate con .zap/rules.tsv)
+        run: |
+          mkdir -p zap-out
+          chmod 777 zap-out
+          docker run --rm --network zapnet \
+            -v "${GITHUB_WORKSPACE}/.zap:/zap/wrk/.zap:ro" \
+            -v "${GITHUB_WORKSPACE}/zap-out:/zap/wrk:rw" \
+            "${ZAP_IMAGE}" \
+            zap-baseline.py -t "${TARGET_URL}" \
+              -c .zap/rules.tsv -I \
+              -r zap-baseline.html -J zap-baseline.json
+
+      - name: Resumen ZAP
+        if: always()
+        run: |
+          if [ -f zap-out/zap-baseline.json ]; then
+            {
+              echo "## ZAP baseline (DAST) - gate: falla con reglas FAIL de .zap/rules.tsv"
+              echo ""
+              echo "| Riesgo | Alerta | ID | Instancias |"
+              echo "|---|---|---|---|"
+              jq -r '.site[].alerts[] | "| \(.riskdesc) | \(.alert) | \(.pluginid) | \(.count) |"' zap-out/zap-baseline.json
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload ZAP reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: zap-baseline
+          path: |
+            zap-out/zap-baseline.html
+            zap-out/zap-baseline.json
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: WebGoat logs (solo si falla)
+        if: failure()
+        run: docker logs --tail 200 webgoat
