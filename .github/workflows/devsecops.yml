@@ -1,15 +1,13 @@
 # DevSecOps pipeline - OWASP WebGoat fork (SSDLC)
 #
 # Jobs:
-
-#   secretos -> [Estudiante B] Gitleaks sobre los commits del PR (falla si hay secretos)
-#   sast     -> [Estudiante B] Semgrep + reglas propias, SARIF artifact (falla con ERROR)
-#   sca      -> [Estudiante C] Syft SBOM (CycloneDX) + Grype gate (fail on Critical)
-
-#   secretos -> [Ana lopez] secret detection (gitleaks / Semgrep secrets)
-#   sast     -> [Ana lopez] Semgrep / CodeQL, SARIF artifact
-#   sca      -> [Christian Sosa] Syft SBOM (CycloneDX) + Grype gate (fail on Critical)
-main
+#   secretos    -> [Ana Lopez] Gitleaks sobre los commits del PR (falla si hay secretos)
+#   sast        -> [Ana Lopez] Semgrep + reglas propias, SARIF artifact (falla con ERROR)
+#   sca         -> [Christian Sosa] Syft SBOM (CycloneDX) + Grype gate (falla con Critical)
+#   build       -> [Ana Lopez] JAR + imagen de contenedor como artefacto (pendiente)
+#   iac         -> [Christian Sosa] Checkov/Trivy config + trivy image (pendiente)
+#   dast        -> [Ana Lopez] App como servicio + ZAP baseline con .zap/rules.tsv (pendiente)
+#   publicacion -> [Christian Sosa] Artefactos, SBOM a Dependency-Track, hallazgos a DefectDojo (pendiente)
 #
 # Every third-party action is pinned to a full commit SHA (tag in the trailing comment)
 # so Dependabot (github-actions ecosystem) can propose reviewed upgrades.
