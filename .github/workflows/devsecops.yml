@@ -229,3 +229,52 @@ jobs:
           path: grype.sarif
           if-no-files-found: warn
           retention-days: 14
+
+  # ---------------------------------------------------------------------------
+  # build - JAR + imagen de contenedor
+  # Construye la imagen con el Dockerfile del repo y la guarda como
+  # artefacto para que la usen los jobs iac y dast.
+  # ---------------------------------------------------------------------------
+  build:
+    name: build
+    needs: [secretos, sast, sca]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      IMAGE_NAME: webgoat
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Build WebGoat JAR (Maven Wrapper)
+        run: sh ./mvnw -B -ntp -DskipTests -Dspotless.check.skip=true -Dcheckstyle.skip -Dpmd.skip package
+
+      - name: Build container image
+        run: |
+          docker build --pull -f Dockerfile \
+            -t "${IMAGE_NAME}:ci" \
+            -t "${IMAGE_NAME}:${GITHUB_SHA}" .
+          docker image ls "${IMAGE_NAME}"
+
+      - name: Export image (docker save)
+        run: docker save "${IMAGE_NAME}:ci" | gzip > webgoat-image.tar.gz
+
+      - name: Upload image artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: webgoat-image
+          path: webgoat-image.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
