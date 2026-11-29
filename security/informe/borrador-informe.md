@@ -173,6 +173,11 @@ Reglas aplicadas: STRIDE por tipo de elemento (actor, proceso, almacén y flujo)
 cualitativa de impacto y probabilidad, prioridad por combinación de ambos y **trazabilidad
 obligatoria** de cada amenaza a un requisito ASVS y a un control verificable.
 
+![Modelo STRIDE de WebGoat y WebWolf exportado desde OWASP Threat Dragon](../threat-model/assets/webgoat-threat-model.png)
+
+*Figura 4.1. DFD de nivel 1 en OWASP Threat Dragon con los límites `TB0–TB5`, los procesos `P0–P7`,
+los almacenes `S1–S3` y las 16 amenazas `T-01` a `T-16` adjuntas a sus elementos.*
+
 ### 4.2 Cobertura
 
 | Categoría STRIDE | Amenazas | Total |
