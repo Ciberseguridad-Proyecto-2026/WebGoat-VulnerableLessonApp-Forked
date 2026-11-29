@@ -1,171 +1,207 @@
-# WebGoat: A deliberately insecure Web Application
+# Desarrollo seguro de una aplicación sobre OWASP WebGoat (SSDLC)
 
-[![Build](https://github.com/WebGoat/WebGoat/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/WebGoat/WebGoat/actions/workflows/build.yml)
-[![java-jdk](https://img.shields.io/badge/java%20jdk-25-green.svg)](https://jdk.java.net/)
-[![OWASP Labs](https://img.shields.io/badge/OWASP-Lab%20project-f7b73c.svg)](https://owasp.org/projects/)
-[![GitHub release](https://img.shields.io/github/release/WebGoat/WebGoat.svg)](https://github.com/WebGoat/WebGoat/releases/latest)
-[![Gitter](https://badges.gitter.im/OWASPWebGoat/community.svg)](https://gitter.im/OWASPWebGoat/community?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-[![Discussions](https://img.shields.io/github/discussions/WebGoat/WebGoat)](https://github.com/WebGoat/WebGoat/discussions)
-[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-%23FE5196?logo=conventionalcommits&logoColor=white)](https://conventionalcommits.org)
+[![Java 25](https://img.shields.io/badge/Java-25-green.svg)](https://jdk.java.net/25/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-6DB33F.svg)](https://spring.io/projects/spring-boot)
+[![License: GPL-2.0](https://img.shields.io/badge/License-GPL--2.0-blue.svg)](LICENSE.txt)
 
-# Introduction
+Proyecto final del curso **Desarrollo Seguro de una Aplicación**: un fork académico de
+[OWASP WebGoat](https://github.com/WebGoat/WebGoat) llevado por las fases 0 a 8 del ciclo de
+desarrollo seguro (SSDLC): diagnóstico de madurez, diseño, modelo de amenazas, SAST, SCA/SBOM,
+IaC, DAST, guardrails, remediación y plan de pentest.
 
-WebGoat is a deliberately insecure web application maintained by [OWASP](http://www.owasp.org/) designed to teach web
-application security lessons.
+> **Advertencia.** WebGoat es una aplicación **intencionalmente vulnerable** para formación. No debe
+> exponerse fuera de `127.0.0.1` ni usarse con datos reales. Las vulnerabilidades de las lecciones
+> **no se corrigen** (son el objetivo didáctico); el proyecto protege el contenedor, la
+> autenticación de la plataforma, la cadena de suministro y el pipeline. Todas las pruebas se
+> ejecutan **solo contra la instancia propia del equipo**.
 
-This program is a demonstration of common server-side application flaws. The
-exercises are intended to be used by people to learn about application security and
-penetration testing techniques.
+## 1. Equipo y responsabilidades
 
-**WARNING 1:** *While running this program your machine will be extremely
-vulnerable to attack. You should disconnect from the Internet while using
-this program.*  WebGoat's default configuration binds to localhost to minimize
-the exposure.
+| Integrante | Rol en la entrega final | Fases y rutas |
+|---|---|---|
+| **Pablo Siquinajay** | Diseño, modelo de amenazas, plan de pentest y documento maestro | Fases 1, 2 y 8; `security/diseño/`, `security/threat-model/`, `security/pentest-plan.md`, `README.md`, `security/informe/` |
+| **Ana Lopez** | Pipeline, DAST y guardrails | Fases 3, 6 y 7; `.github/workflows/devsecops.yml`, `.semgrep/`, `.zap/`, `security/dast/`, política de bloqueo |
+| **Christian Sosa** | Dependencias, IaC, gestión de hallazgos y madurez final | Fases 4, 5, 7 y 8; `infra/`, `security/iac/`, `security/sbom/`, `security/vex/`, `security/defectdojo/`, remediación y madurez final |
 
-**WARNING 2:** *This program is for educational purposes only. If you attempt
-these techniques without authorization, you are very likely to get caught. If
-you are caught engaging in unauthorized hacking, most companies will fire you.
-Claiming that you were doing security research will not work as that is the
-first thing that all hackers claim.*
+## 2. Índice de entregables
 
-![WebGoat](docs/images/webgoat.png)
+### Fase 0 y 1 — Madurez inicial y diseño
 
-# Installation instructions:
+| Entregable | Enlace |
+|---|---|
+| Diagnóstico de madurez SAMM (antes) | [`security/madurez-inicial.md`](security/madurez-inicial.md) |
+| Arquitectura de componentes y despliegue | [`security/diseño/arquitectura.md`](security/diseño/arquitectura.md) |
+| DFD con límites de confianza | [`security/diseño/dfd.md`](security/diseño/dfd.md) |
+| Clasificación de datos | [`security/diseño/clasificacion-datos.md`](security/diseño/clasificacion-datos.md) |
+| 24 requisitos OWASP ASVS 4.0.3 | [`security/diseño/requisitos-asvs.md`](security/diseño/requisitos-asvs.md) |
 
-For more details check [the Contribution guide](/CONTRIBUTING.md)
+### Fase 2 — Modelo de amenazas
 
-## 1. Run using Docker
+| Entregable | Enlace |
+|---|---|
+| Modelo editable en OWASP Threat Dragon (JSON v2) | [`security/threat-model/webgoat-threat-model.json`](security/threat-model/webgoat-threat-model.json) |
+| Catálogo de 16 amenazas STRIDE y matriz de trazabilidad | [`security/threat-model/amenazas.md`](security/threat-model/amenazas.md) |
 
-Already have a browser and ZAP and/or Burp installed on your machine in this case you can run the WebGoat image directly using Docker.
+### Fase 3 y 4 — SAST, SCA y SBOM
 
-Every release is also published on [DockerHub](https://hub.docker.com/r/webgoat/webgoat).
+| Entregable | Enlace |
+|---|---|
+| Reglas SAST propias de Semgrep | [`.semgrep/reglas-sast.yml`](.semgrep/reglas-sast.yml) |
+| Análisis de los 5 hallazgos SAST principales | [`security/sast-analisis.md`](security/sast-analisis.md) |
+| SBOM CycloneDX, reporte Grype y árbol de dependencias | [`security/sbom/`](security/sbom/) |
+| Priorización CVSS, EPSS, KEV y alcanzabilidad | [`security/sca-priorizacion.md`](security/sca-priorizacion.md) |
+| Declaraciones VEX | [`security/vex/`](security/vex/) |
+| Publicación en Dependency-Track | [`security/dtrack/README.md`](security/dtrack/README.md) |
 
-```shell
-docker run -it -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 webgoat/webgoat
-```
+### Fase 8 — Plan de pentest y madurez final
 
-For some lessons you need the container run in the same timezone. For this you can set the TZ environment variable.
-E.g.
+| Entregable | Enlace |
+|---|---|
+| Plan de pentest OWASP WSTG (planificado, no ejecutado) | [`security/pentest-plan.md`](security/pentest-plan.md) |
+| Madurez final (antes/después) | `security/madurez-final.md` — pendiente, Christian Sosa |
+| Documento técnico PDF | `security/informe/informe-tecnico.pdf` — pendiente de ensamblado |
 
-```shell
-docker run -it -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 -e TZ=America/Boise webgoat/webgoat
-```
+### Entregables pendientes para el congelamiento
 
-If you want to use OWASP ZAP or another proxy, you can no longer use 127.0.0.1 or localhost. but
-you can use custom host entries. For example:
+Los siguientes artefactos se están cerrando en paralelo y se enlazarán aquí al mergear sus PR:
+`infra/` (Dockerfile y compose endurecidos), `security/iac/`, `.zap/`, `security/dast/`,
+`security/politica-de-bloqueo.md`, `security/defectdojo/`, `security/remediacion.md` y
+`security/madurez-final.md`.
 
-```shell
-127.0.0.1 www.webgoat.local www.webwolf.local
-```
+## 3. Cómo ejecutar todo en local
 
-Then you can run the container with:
+### 3.1 Requisitos
 
-```shell
-docker run -it -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 -e WEBGOAT_HOST=www.webgoat.local -e WEBWOLF_HOST=www.webwolf.local -e TZ=America/Boise webgoat/webgoat
-```
+- **Java 25** (el build fija source/target 25).
+- **Maven Wrapper** incluido (`mvnw` / `mvnw.cmd`); no hace falta instalar Maven.
+- **Docker** (opcional, solo para construir y ejecutar la imagen).
+- Navegador moderno para la UI.
 
-Then visit http://www.webgoat.local:8080/WebGoat/ and http://www.webwolf.local:9090/WebWolf/
+### 3.2 Compilar y ejecutar con Spring Boot
 
-## 2. Run using Docker with complete Linux Desktop
-
-Instead of installing tools locally we have a complete Docker image based on running a desktop in your browser. This way you only have to run a Docker image which will give you the best user experience.
-
-```shell
-docker run -p 127.0.0.1:3000:3000 webgoat/webgoat-desktop
-```
-
-## 3. Standalone
-
-Download the latest WebGoat release from [https://github.com/WebGoat/WebGoat/releases](https://github.com/WebGoat/WebGoat/releases)
-
-```shell
-export TZ=Europe/Amsterdam # or your timezone
-java -Dfile.encoding=UTF-8 -jar webgoat-2023.8.jar
-```
-
-Click the link in the log to start WebGoat.
-
-### 3.1 Running on a different port
-
-If for some reason you want to run WebGoat on a different port, you can do so by adding the following parameter:
-
-```shell
-java -jar webgoat-2023.8.jar --webgoat.port=8001 --webwolf.port=8002
-```
-
-In the combined JAR, `--server.port` is an alias for `--webgoat.port`. Use `--webwolf.port` to set
-WebWolf's port separately.
-
-For the available settings, see the [WebGoat properties](src/main/resources/application-webgoat.properties)
-and [WebWolf properties](src/main/resources/application-webwolf.properties).
-
-## 4. Run from the sources
-
-### Prerequisites:
-
-* Java 25
-* Your favorite IDE
-* Git, or Git support in your IDE
-
-Open a command shell/window:
-
-```Shell
-git clone git@github.com:WebGoat/WebGoat.git
-```
-
-Now let's start by compiling the project.
-
-```Shell
-cd WebGoat
-git checkout <<branch_name>>
-# On Linux/Mac:
-./mvnw clean install
-
-# On Windows:
-./mvnw.cmd clean install
-
-If you have ran WebGoat before, you should first run mvn clean -Pcleanall to clean up files from your temp and home directories which could fail the tests due to changes in lessons!
-
-# Using docker or podman, you can than build the container locally
-docker build -f Dockerfile . -t webgoat/webgoat
-```
-
-Now we are ready to run the project. WebGoat is using Spring Boot.
-
-```Shell
-# On Linux/Mac:
+```bash
+# Linux / macOS
+./mvnw -DskipTests compile
 ./mvnw spring-boot:run
-# On Windows:
-./mvnw.cmd spring-boot:run
 
+# Windows PowerShell
+.\mvnw.cmd -DskipTests compile
+.\mvnw.cmd spring-boot:run
 ```
 
-... you should be running WebGoat on http://localhost:8080/WebGoat momentarily.
+Abrir:
 
-Note: The above link will redirect you to login page if you are not logged in. LogIn/Create account to proceed.
+- WebGoat: <http://127.0.0.1:8080/WebGoat>
+- WebWolf: <http://127.0.0.1:9090/WebWolf>
 
-To change the IP address add the following variable to the `WebGoat/webgoat-container/src/main/resources/application.properties` file:
+La aplicación se enlaza por defecto a `127.0.0.1`. Para limpiar datos de ejecuciones anteriores:
 
-```
-server.address=x.x.x.x
-```
-
-## 4. Run with custom menu
-
-For specialist only. There is a way to set up WebGoat with a personalized menu. You can leave out some menu categories or individual lessons by setting certain environment variables.
-
-For instance running as a jar on a Linux/macOS it will look like this:
-
-```Shell
-export TZ=Europe/Amsterdam # or your timezone
-export EXCLUDE_CATEGORIES="CLIENT_SIDE,GENERAL,CHALLENGE"
-export EXCLUDE_LESSONS="SqlInjectionAdvanced,SqlInjectionMitigations"
-java -jar target/webgoat-2023.8-SNAPSHOT.jar
+```bash
+./mvnw clean -Pcleanall
 ```
 
-Or in a docker run it would (once this version is pushed into docker hub) look like this:
+### 3.3 Construir y ejecutar el contenedor
 
-```Shell
-docker run -d -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 -e EXCLUDE_CATEGORIES="CLIENT_SIDE,GENERAL,CHALLENGE" -e EXCLUDE_LESSONS="SqlInjectionAdvanced,SqlInjectionMitigations" webgoat/webgoat
+Mientras se integra el Dockerfile endurecido de la Fase 5 (`infra/`), el repositorio incluye el
+`Dockerfile` de la aplicación:
+
+```bash
+docker build -t webgoat-ssdlc .
+docker run --rm -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 webgoat-ssdlc
 ```
 
+Los puertos se publican **solo en loopback**. No usar `-p 8080:8080` sin la dirección.
+
+### 3.4 Pruebas y calidad
+
+```bash
+# Pruebas unitarias y de componente Spring
+./mvnw test
+
+# Una clase concreta
+./mvnw -Dtest=ActuatorExposureTaskTest test
+
+# Pruebas unitarias + integración REST + Playwright (perfil start-server)
+./mvnw verify
+
+# Formato y análisis estático del propio proyecto
+./mvnw spotless:check
+./mvnw checkstyle:check
+```
+
+En Windows, sustituir `./mvnw` por `.\mvnw.cmd`.
+
+## 4. Cómo ejecutar el pipeline en CI
+
+El workflow [`.github/workflows/devsecops.yml`](.github/workflows/devsecops.yml) se ejecuta en cada
+**pull request hacia `main`** y manualmente con `workflow_dispatch`. Usa `permissions: contents: read`
+y fija las acciones de terceros por SHA.
+
+| Job | Herramienta | Qué verifica | Estado |
+|---|---|---|---|
+| `secretos` | Gitleaks | Secretos introducidos por los commits del PR (base..head) | ✅ Activo |
+| `sast` | Semgrep + reglas propias | Hallazgos de código en formato SARIF | ✅ Activo |
+| `sca` | Syft + Grype | SBOM CycloneDX y vulnerabilidades críticas | ✅ Activo |
+| `build` | Maven + Docker | JAR e imagen de contenedor como artefacto | ⏳ En integración (Ana Lopez) |
+| `iac` | Checkov / Trivy config + `trivy image` | IaC y capas de la imagen | ⏳ En integración (Christian Sosa) |
+| `dast` | ZAP baseline + `.zap/rules.tsv` | Aplicación levantada y escaneo pasivo | ⏳ En integración (Ana Lopez) |
+| `publicacion` | Artefactos, Dependency-Track, DefectDojo | Reportes consolidados y SBOM | ⏳ En integración (Christian Sosa) |
+
+Los reportes de cada etapa se publican como **artefactos** del workflow. La publicación en
+Dependency-Track y DefectDojo solo se ejecuta si existen los secretos `DTRACK_URL`,
+`DTRACK_API_KEY`, `DEFECTDOJO_URL` y `DEFECTDOJO_TOKEN`; **ningún valor se versiona**. Las
+instancias locales equivalentes se documentan en `security/dtrack/README.md` y, cuando esté
+disponible, en `security/defectdojo/`.
+
+> **Regla de gates:** ninguna etapa de seguridad usa `|| true` ni `continue-on-error`. Un gate
+> falla cuando se supera su umbral y su justificación queda en la política de bloqueo.
+
+## 5. Remediación y excepciones
+
+- Se corrigen al menos **5 hallazgos** mediante pull requests con evidencia antes/después; cada
+  integrante aporta dos. El registro consolidado estará en `security/remediacion.md` (Christian Sosa).
+- Correcciones de Pablo Siquinajay (configuración de plataforma, no lecciones):
+  1. **Actuator:** exponer solo `health` y ocultar detalles; `env` y `configprops` dejaban de ser
+     públicos (ASVS V14.5.1 / V4.1.1). Rama `fix/actuator-exposicion`.
+  2. **Stack traces:** `spring.web.error.include-stacktrace=never` en WebGoat y WebWolf; en
+     WebWolf además se corrige la clave obsoleta de Spring Boot 3 (ASVS V7.4.1). Rama
+     `fix/stacktrace-config`.
+- **Excepciones aceptadas:** las vulnerabilidades intencionales de las lecciones (SQLi, XSS, IDOR,
+     criptografía, deserialización) y la exfiltración didáctica de WebWolf se documentan con VEX en
+     `security/vex/` y en [`security/threat-model/amenazas.md`](security/threat-model/amenazas.md) §8.
+     No se corrigen porque romperían la aplicación de formación.
+
+## 6. Declaración de uso de IA
+
+El equipo utilizó un asistente de IA como apoyo para **redactar borradores** de documentación,
+generar el JSON del modelo de amenazas a partir del DFD y proponer cambios de configuración.
+Declaración completa:
+
+- Todo el contenido fue **revisado, corregido y validado** por los integrantes antes de integrarse.
+- Los cambios de código y configuración se verificaron con el build y las pruebas del repositorio
+  (`.\mvnw test`, pruebas de la lección y validación del JSON contra el esquema oficial de Threat Dragon).
+- No se compartieron secretos, credenciales ni datos personales con el asistente.
+- El equipo puede **explicar y defender** cada artefacto entregado, incluido el modelo de amenazas,
+  el pipeline y las remediaciones.
+
+## 7. Ética y alcance
+
+- Escaneos y pruebas **solo contra la instancia propia** (local o en el pipeline del equipo).
+- Prohibido escanear demos públicas de OWASP o sistemas de terceros.
+- Sin credenciales reales en el repositorio: todo secreto va en GitHub Secrets.
+- Si se despliega en la nube, se usa una cuenta propia, con acceso restringido y recursos destruidos
+  al terminar.
+
+## 8. Sobre WebGoat, créditos y licencia
+
+Este repositorio es un fork académico de [OWASP WebGoat](https://github.com/WebGoat/WebGoat),
+mantenido por OWASP para enseñar seguridad de aplicaciones web. Se conservan la atribución, los
+créditos y la licencia original:
+
+- Licencia: **GPL-2.0-or-later** — ver [`LICENSE.txt`](LICENSE.txt) y [`COPYRIGHT.txt`](COPYRIGHT.txt).
+- Guía de contribución original: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- Documentación de la aplicación: [`docs/README.md`](docs/README.md).
+- Código de conducta: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+
+El contenido didáctico de las lecciones pertenece a sus autores originales; las fases de SSDLC,
+el pipeline y la documentación de seguridad son aporte del equipo del curso.
