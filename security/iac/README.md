@@ -95,7 +95,7 @@ Con esos tres ajustes, la suite REST completa (`src/it`, 47 pruebas) pasa contra
 
 ## 5. Qué no corrige este endurecimiento (excepciones)
 
-- **XStream 1.4.5 y el resto de librerías vulnerables de las lecciones** siguen dentro del JAR: son el objetivo de formación. Se gestionan en el job `sca` con VEX y excepciones acotadas. Ver [`../remediacion.md`](../remediacion.md#excepciones).
+- **XStream 1.4.5 y el resto de librerías vulnerables de las lecciones** siguen dentro del JAR: son el objetivo de formación. Se gestionan en el job `sca` con VEX y excepciones acotadas. Ver [`../remediacion.md`](../remediacion.md#3-excepciones).
 - **El `Dockerfile` de la raíz** se conserva sin cambios porque lo usa el proceso de release de WebGoat (`CREATE_RELEASE.md`). El pipeline del proyecto construye y escanea `infra/Dockerfile`.
 - **Actuator `env` y `configprops`** siguen expuestos en `application-webgoat.properties`. Es configuración de la aplicación, no de la infraestructura; queda en la remediación de Pablo Siquinajay.
 
