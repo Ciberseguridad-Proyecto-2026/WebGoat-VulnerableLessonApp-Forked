@@ -20,12 +20,28 @@ Los IDs son los del DefectDojo local de la demo (DD-n). Un PR puede cerrar vario
 | R-04 | KICS · *Chown Flag Exists* | Low | DD-325 (mitigado) | Christian Sosa | PR de `feat/iac-hardening` | JAR propiedad del usuario de la app | JAR de root con `--chmod=0444` | KICS después: sin el hallazgo |
 | R-05 | Trivy image · CVEs del SO de la imagen base | 229 Medium, 13 Low | Engagement *Línea base*, test 5 | Christian Sosa | PR de `feat/iac-hardening` | `eclipse-temurin:25-jdk-noble` por etiqueta: 242 CVEs | `eclipse-temurin:25-jdk-alpine@sha256:22edbb10…`: 4 CVEs | [`iac/antes/trivy-image.json`](iac/antes/trivy-image.json) vs [`iac/despues/trivy-image.json`](iac/despues/trivy-image.json) |
 | R-06 | Trivy image / Grype · **CVE-2025-48924** `commons-lang3` 3.14.0 | Medium (CVSS 5.3) | **DD-41 (mitigado automáticamente al reimportar)** | Christian Sosa | PR de `fix/commons-lang3` | 3.14.0 (37 hallazgos SCA) | 3.20.0 (36: solo XStream de la lección) | 398 pruebas unitarias OK; Trivy sobre el JAR sin el CVE ([captura](defectdojo/capturas/04-commons-lang3-mitigado.png)) |
-| R-07 | Configuración · Actuator expone `env` y `configprops` | — | pendiente de importar | Pablo Siquinajay | pendiente | `management.endpoints.web.exposure.include=env, health,configprops` | — | — |
-| R-08 | Configuración (fuera de lecciones) | — | — | Pablo Siquinajay | pendiente | — | — | — |
+| R-07 | Revisión de configuración + DAST · **Actuator `env`/`configprops` públicos** (amenaza T-10) | High | DD-358 (activo hasta el merge) | Pablo Siquinajay | PR de Pablo (pendiente) | `management.endpoints.web.exposure.include=env, health,configprops` y `management.endpoint.health.show-details=always`: `/actuator/env` y `/configprops` responden **200 sin sesión** | `include=health` y `show-details=never`: `env`/`configprops` **302** sin sesión y **404** con sesión; `/actuator/health` **200** solo con `status` | Pruebas de la lección y `curl` (§1.1) |
+| R-08 | Revisión de configuración + DAST · **Stack traces en respuestas de error** (amenaza T-12) | Medium | DD-359 (activo hasta el merge) | Pablo Siquinajay | PR de Pablo (pendiente) | `spring.web.error.include-stacktrace=always` en WebGoat (los 404/405 devuelven `trace`) y clave obsoleta `server.error.include-stacktrace=always` en WebWolf | `spring.web.error.include-stacktrace=never` en WebGoat y WebWolf: las respuestas de error ya no incluyen `trace` | Pruebas y respuesta de error sin `trace` (§1.1) |
 | R-09 | ZAP · cabeceras o cookies en WebWolf o en el contenedor | — | test 11 (ZAP) | Ana Lopez | pendiente | — | — | — |
 | R-10 | Semgrep · hallazgo fuera de las lecciones. Candidato: credencial fija de `webgoat-admin` en `container/users/DefaultUserInitializer.java:27` | — | test 10 (Semgrep) | Ana Lopez | pendiente | — | — | — |
 
-Las filas R-07 a R-10 las completa cada responsable al abrir su PR. Hay que actualizar la columna DefectDojo después de reimportar el escaneo del PR mergeado.
+Las filas R-09 y R-10 las completa cada responsable al abrir su PR. Hay que actualizar la columna DefectDojo después de reimportar el escaneo del PR mergeado.
+
+### 1.1 Evidencia de R-07 y R-08 (curl, 29-nov-2026)
+
+Antes: contenedor con la configuración actual de `main`. Después: el mismo contenedor arrancado con la configuración propuesta por Pablo Siquinajay (`--management.endpoints.web.exposure.include=health --management.endpoint.health.show-details=never --spring.web.error.include-stacktrace=never`). Al mergear su PR hay que repetir la prueba sobre `main` y cerrar DD-358 y DD-359.
+
+| Petición | Antes | Después |
+|---|---|---|
+| `GET /WebGoat/actuator/env` sin sesión | **200** (variables de entorno) | 302 → login |
+| `GET /WebGoat/actuator/env` con sesión | 200 | **404** |
+| `GET /WebGoat/actuator/configprops` sin sesión / con sesión | **200** / 200 | 302 / **404** |
+| `GET /WebGoat/actuator/health` | 200 con detalle de las bases HSQLDB | 200, solo `{"status":"UP"}` y grupos |
+| `GET /WebGoat/SqlInjection/attack2` (405) | JSON con `"trace": "org.springframework.web.HttpRequestMethodNotSupportedException…"` | JSON sin `trace` |
+| `GET /WebGoat/lesson/progress/xyz` (404) | JSON con `"trace": "…NoResourceFoundException…"` | JSON sin `trace` |
+| `GET /WebWolf/fileupload` (405) | JSON sin `trace` (la clave `server.error.*` ya no se aplica en Spring Boot 4) | Igual; el cambio en WebWolf deja la configuración explícita y vigente |
+
+El reporte DAST del pipeline (ZAP baseline) también sirve de evidencia al comparar el run de `main` con el del PR.
 
 ### Cómo se verifica una corrección
 
@@ -38,9 +54,9 @@ Las filas R-07 a R-10 las completa cada responsable al abrir su PR. Hay que actu
 | Integrante | Hallazgos corregidos | PRs |
 |---|---:|---:|
 | Christian Sosa | 6 (R-01 a R-06) | 2 |
-| Pablo Siquinajay | 0 de 2 (pendiente) | 0 |
+| Pablo Siquinajay | 2 (R-07, R-08; verificados, PR pendiente) | 0 de 2 |
 | Ana Lopez | 0 de 2 (pendiente) | 0 |
-| **Total** | **6** (mínimo exigido: 5) | **2** de 6 previstos |
+| **Total** | **8** (6 mergeables hoy + 2 a la espera del PR; mínimo exigido: 5) | **2** de 6 previstos |
 
 ## 3. Excepciones
 
