@@ -19,13 +19,3 @@ ignore:
       version: 1.4.5
       type: java-archive
 
-  # jjwt 0.9.1 es la API antigua que usan a proposito las lecciones JWT
-  # (lessons/jwt: JWTSecretKeyEndpoint, JWTVotesEndpoint, JWTRefreshEndpoint,
-  # JWTHeaderKIDEndpoint). Dependabot ya la ignora por el mismo motivo
-  # (.github/dependabot.yml). CVE-2024-31033 (CVSS 9.1 en NVD) esta en disputa
-  # por el propio proyecto. Riesgo aceptado con el mismo aislamiento que XStream.
-  - reason: "Riesgo aceptado: jjwt 0.9.1 es intencional para las lecciones JWT. Ver security/remediacion.md#3-excepciones (E-04)"
-    package:
-      name: jjwt
-      version: 0.9.1
-      type: java-archive
