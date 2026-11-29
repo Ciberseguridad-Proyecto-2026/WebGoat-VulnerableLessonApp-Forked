@@ -1,0 +1,57 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 2,
+	"lines_scanned": 163,
+	"files_parsed": 2,
+	"lines_parsed": 140,
+	"lines_ignored": 23,
+	"files_failed_to_scan": 0,
+	"queries_total": 69,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 1,
+		"LOW": 0,
+		"MEDIUM": 0,
+		"TRACE": 0
+	},
+	"total_counter": 1,
+	"total_bom_resources": 0,
+	"start": "2026-11-29T20:46:21.462004705Z",
+	"end": "2026-11-29T20:46:22.184323625Z",
+	"paths": [
+		"/path"
+	],
+	"queries": [
+		{
+			"query_name": "Shared Volumes Between Containers",
+			"query_id": "8c978947-0ff6-485c-b0c2-0bfca6026466",
+			"query_url": "https://docs.docker.com/compose/compose-file/compose-file-v3/#volumes",
+			"severity": "INFO",
+			"platform": "DockerCompose",
+			"cwe": "693",
+			"risk_score": "0.0",
+			"cloud_provider": "COMMON",
+			"category": "Insecure Configurations",
+			"experimental": false,
+			"description": "Volumes shared between containers can cause data corruption or can be used to share malicious files between containers.",
+			"description_id": "574aa3ab",
+			"files": [
+				{
+					"file_name": "../../path/docker-compose.yml",
+					"similarity_id": "0cf024ad065a882f8811886bfc507df1845847147a69fdc01539fcba9a2b66dd",
+					"line": 38,
+					"issue_type": "IncorrectValue",
+					"search_key": "services.webgoat.volumes",
+					"search_line": 38,
+					"search_value": "created-and-shared",
+					"expected_value": "There shouldn't be volumes created and shared between containers",
+					"actual_value": "Volume webgoat-data created and shared between containers"
+				}
+			]
+		}
+	]
+}
