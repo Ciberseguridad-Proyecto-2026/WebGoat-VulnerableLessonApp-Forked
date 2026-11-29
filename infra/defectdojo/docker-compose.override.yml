@@ -1,0 +1,8 @@
+# Ajustes locales sobre el docker-compose.yml oficial de DefectDojo (Christian Sosa).
+# levantar.sh lo copia junto al compose oficial de la version fijada.
+#   - nginx solo escucha en 127.0.0.1 (por defecto publica en todas las interfaces).
+#   - Puerto 8888 por defecto para no chocar con WebGoat (8080) ni Dependency-Track (8080/8081).
+services:
+  nginx:
+    ports: !override
+      - "127.0.0.1:${DD_PORT:-8888}:8080"
