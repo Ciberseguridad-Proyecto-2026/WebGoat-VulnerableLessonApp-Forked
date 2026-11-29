@@ -1,0 +1,29 @@
+# Pruebas de integracion REST (src/it) contra el despliegue endurecido
+# docker compose -f infra/docker-compose.yml up -d  (imagen infra/Dockerfile, read_only, cap_drop ALL)
+# ./mvnw -P '!start-server,local-server' -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='org.owasp.webgoat.integration.*IntegrationTest' verify
+# Fecha: 2026-11-29. Resultado: 47 pruebas, 0 fallos, 0 errores (BUILD SUCCESS)
+
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.808 s -- in org.owasp.webgoat.integration.WebWolfIntegrationTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.598 s -- in org.owasp.webgoat.integration.PasswordResetLessonIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.044 s -- in org.owasp.webgoat.integration.OpenRedirectIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.066 s -- in org.owasp.webgoat.integration.SqlInjectionLessonIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.016 s -- in org.owasp.webgoat.integration.ProgressRaceConditionIntegrationTest
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.21 s -- in org.owasp.webgoat.integration.LabelAndHintIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.275 s -- in org.owasp.webgoat.integration.Challenge2IntegrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.615 s -- in org.owasp.webgoat.integration.CSRFIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.892 s -- in org.owasp.webgoat.integration.JWTLessonIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.269 s -- in org.owasp.webgoat.integration.DeserializationIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.994 s -- in org.owasp.webgoat.integration.WebAuthnIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.276 s -- in org.owasp.webgoat.integration.XXEIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.597 s -- in org.owasp.webgoat.integration.CryptoIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.469 s -- in org.owasp.webgoat.integration.SqlInjectionAdvancedIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.105 s -- in org.owasp.webgoat.integration.MultiUserProgressIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.315 s -- in org.owasp.webgoat.integration.SSRFIntegrationTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.556 s -- in org.owasp.webgoat.integration.ChallengeIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.180 s -- in org.owasp.webgoat.integration.WebGoatIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.600 s -- in org.owasp.webgoat.integration.AccessControlIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.996 s -- in org.owasp.webgoat.integration.SqlInjectionMitigationIntegrationTest
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.151 s -- in org.owasp.webgoat.integration.GeneralLessonIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.613 s -- in org.owasp.webgoat.integration.XSSIntegrationTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.692 s -- in org.owasp.webgoat.integration.CommandInjectionLessonIntegrationTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.453 s -- in org.owasp.webgoat.integration.IDORIntegrationTest
