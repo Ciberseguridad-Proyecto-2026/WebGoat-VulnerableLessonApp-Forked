@@ -3,7 +3,7 @@
 | Campo | Valor |
 |---|---|
 | Proyecto | Desarrollo Seguro de una Aplicación (SSDLC) — OWASP WebGoat |
-| Versión analizada | Fork `2026.x-SNAPSHOT` (Java 25 / Spring Boot 4.x) |
+| Versión analizada | Fork `2026.v1-SNAPSHOT` (Java 25 / Spring Boot 4.x) |
 | Responsable | Pablo Siquinajay — Fase 2 |
 | Revisión | Ana Lopez |
 | Fecha | 28 de noviembre de 2026 |
@@ -43,6 +43,12 @@ Este documento aplica **STRIDE** sobre el DFD de nivel 1 de la Fase 1 y entrega:
 | `F15 dependencias (build)` | Flujo | Entrada de Maven Central al build de la imagen. |
 | `F16 login social OAuth2` | Flujo | Salida hacia el proveedor de identidad. |
 | `P7 Administración y actuator` | Proceso (extensión de P7) | El DFD nombraba solo `/service/admin/**`; el modelo incluye también `/actuator/**`, que es la superficie de la amenaza T-10. |
+
+### 2.1 Evidencia del modelo en Threat Dragon
+
+![Modelo STRIDE de WebGoat y WebWolf exportado desde OWASP Threat Dragon](assets/webgoat-threat-model.png)
+
+*Figura 1. DFD de nivel 1 con los límites de confianza `TB0–TB5`, los procesos `P0–P7`, los almacenes `S1–S3` y las 16 amenazas `T-01` a `T-16` adjuntas a sus elementos. Exportado desde OWASP Threat Dragon 2.6; el archivo editable es [`webgoat-threat-model.json`](webgoat-threat-model.json).*
 
 ## 3. Escalas de valoración
 
