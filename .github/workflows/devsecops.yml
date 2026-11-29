@@ -261,8 +261,8 @@ jobs:
         run: |
           if [ ! -f grype.sarif ]; then exit 0; fi
           TABLA=$(jq -r '.runs[0] as $r
-            | ($r.tool.driver.rules | map({(.id): (.properties["security-severity"] | tonumber)}) | add // {}) as $sev
-            | $r.results[]
+            | (($r.tool.driver.rules // []) | map({(.id): ((.properties["security-severity"] // "0") | tonumber)}) | add // {}) as $sev
+            | ($r.results // [])[]
             | ($sev[.ruleId]) as $s
             | select($s >= 7)
             | "| \(if $s >= 9 then "Critical" else "High" end) | \(.ruleId) | \(.message.text | split("\n")[0] | .[0:140]) |"' grype.sarif)
@@ -307,8 +307,8 @@ jobs:
         run: |
           sev() {
             jq -r '.runs[0] as $r
-              | ($r.tool.driver.rules | map({(.id): (.properties["security-severity"] | tonumber)}) | add // {}) as $sev
-              | [$r.results[] | $sev[.ruleId]
+              | (($r.tool.driver.rules // []) | map({(.id): ((.properties["security-severity"] // "0") | tonumber)}) | add // {}) as $sev
+              | [($r.results // [])[] | $sev[.ruleId]
                  | if . >= 9 then "Critical" elif . >= 7 then "High" elif . >= 4 then "Medium" else "Low" end]
               | group_by(.) | map("| \(.[0]) | \(length) |") | .[]' "$1"
           }
