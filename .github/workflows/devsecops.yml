@@ -254,6 +254,28 @@ jobs:
           output-format: sarif
           output-file: grype.sarif
 
+      # Muestra en el log y en el resumen que hallazgos quedan tras el VEX y las excepciones,
+      # para que quien revise un fallo del gate sepa exactamente que lo provoco.
+      - name: Hallazgos que quedan tras VEX y excepciones
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f grype.sarif ]; then exit 0; fi
+          TABLA=$(jq -r '.runs[0] as $r
+            | ($r.tool.driver.rules | map({(.id): (.properties["security-severity"] | tonumber)}) | add // {}) as $sev
+            | $r.results[]
+            | ($sev[.ruleId]) as $s
+            | select($s >= 7)
+            | "| \(if $s >= 9 then "Critical" else "High" end) | \(.ruleId) | \(.message.text | split("\n")[0] | .[0:140]) |"' grype.sarif)
+          echo "Hallazgos High/Critical tras VEX y excepciones:"
+          echo "${TABLA:-ninguno}"
+          {
+            echo "## Grype - hallazgos High/Critical que quedan tras VEX y excepciones"
+            echo ""
+            echo "| Severidad | ID | Detalle |"
+            echo "|---|---|---|"
+            echo "${TABLA:-| - | ninguno | - |}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Instalar Trivy (version fija + verificacion de checksum)
         if: ${{ !cancelled() }}
         run: |
