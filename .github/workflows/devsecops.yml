@@ -183,12 +183,24 @@ jobs:
             exit 1
           fi
 
+  # ---------------------------------------------------------------------------
+  # sca - Syft (SBOM CycloneDX) + Grype (vulnerabilidades) + Trivy (licencias)
+  # Gate vulnerabilidades: falla con cualquier Critical que no este cubierto por
+  # el VEX (security/vex/vex-webgoat.json) o por una excepcion aceptada y acotada
+  # a paquete+version (security/vex/grype-excepciones.yaml: XStream 1.4.5, leccion).
+  # Gate licencias: falla si un componente tiene una licencia "forbidden"
+  # (security/sbom/trivy-licencias.yaml). GPL/LGPL, reciprocas y desconocidas avisan.
+  # ---------------------------------------------------------------------------
   sca:
     name: sca
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
       contents: read
+    env:
+      TRIVY_VERSION: "0.76.2"
+      # SHA-256 oficial de trivy_0.76.2_Linux-64bit.tar.gz (checksums.txt del release)
+      TRIVY_SHA256: "bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf"
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -221,41 +233,121 @@ jobs:
           upload-artifact: true
           upload-release-assets: false
 
-      # Real gate: the job fails when Grype finds a vulnerability of severity
-      # Critical or higher. No "|| true" and no continue-on-error.
-      - name: Scan SBOM (Grype gate, severity-cutoff critical)
+      # Informativo: todos los hallazgos, sin VEX ni excepciones (no es el gate).
+      - name: Scan SBOM completo (Grype, informativo)
+        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        with:
+          sbom: sbom.cdx.json
+          fail-build: false
+          output-format: sarif
+          output-file: grype-completo.sarif
+
+      # Gate real: falla con un Critical que no este en el VEX ni en las excepciones.
+      # Sin "|| true" ni continue-on-error.
+      - name: Scan SBOM (Grype gate con VEX, severity-cutoff critical)
         id: grype
         uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
         with:
           sbom: sbom.cdx.json
           fail-build: true
           severity-cutoff: critical
+          vex: security/vex/vex-webgoat.json
+          config: security/vex/grype-excepciones.yaml
           output-format: sarif
           output-file: grype.sarif
 
-      - name: Summarize Grype findings
+      # Muestra en el log y en el resumen que hallazgos quedan tras el VEX y las excepciones,
+      # para que quien revise un fallo del gate sepa exactamente que lo provoco.
+      - name: Hallazgos que quedan tras VEX y excepciones
+        if: ${{ !cancelled() }}
+        run: |
+          if [ ! -f grype.sarif ]; then exit 0; fi
+          TABLA=$(jq -r '.runs[0] as $r
+            | (($r.tool.driver.rules // []) | map({(.id): ((.properties["security-severity"] // "0") | tonumber)}) | add // {}) as $sev
+            | ($r.results // [])[]
+            | ($sev[.ruleId]) as $s
+            | select($s >= 7)
+            | "| \(if $s >= 9 then "Critical" else "High" end) | \(.ruleId) | \(.message.text | split("\n")[0] | .[0:140]) |"' grype.sarif)
+          echo "Hallazgos High/Critical tras VEX y excepciones:"
+          echo "${TABLA:-ninguno}"
+          {
+            echo "## Grype - hallazgos High/Critical que quedan tras VEX y excepciones"
+            echo ""
+            echo "| Severidad | ID | Detalle |"
+            echo "|---|---|---|"
+            echo "${TABLA:-| - | ninguno | - |}"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Instalar Trivy (version fija + verificacion de checksum)
+        if: ${{ !cancelled() }}
+        run: |
+          curl -sSfL -o trivy.tar.gz \
+            "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          echo "${TRIVY_SHA256}  trivy.tar.gz" | sha256sum -c -
+          tar -xzf trivy.tar.gz trivy
+          ./trivy --version
+
+      # Reporte completo de licencias (todas las categorias) para el artefacto.
+      - name: Licencias del SBOM (Trivy, reporte completo)
+        if: ${{ !cancelled() }}
+        run: |
+          ./trivy sbom --quiet --scanners license \
+            --config security/sbom/trivy-licencias.yaml \
+            --format json --output licencias.json sbom.cdx.json
+
+      # Gate real de licencias: exit 1 si hay una licencia "forbidden" (severidad CRITICAL).
+      - name: Gate de licencias (falla con licencias prohibidas)
+        if: ${{ !cancelled() }}
+        run: |
+          ./trivy sbom --quiet --scanners license \
+            --config security/sbom/trivy-licencias.yaml \
+            --severity CRITICAL --exit-code 1 \
+            --format table sbom.cdx.json
+
+      - name: Resumen SCA (vulnerabilidades y licencias)
         if: always()
         run: |
-          if [ -f grype.sarif ]; then
-            {
-              echo "## Grype (SCA) - gate: severity-cutoff critical"
+          sev() {
+            jq -r '.runs[0] as $r
+              | (($r.tool.driver.rules // []) | map({(.id): ((.properties["security-severity"] // "0") | tonumber)}) | add // {}) as $sev
+              | [($r.results // [])[] | $sev[.ruleId]
+                 | if . >= 9 then "Critical" elif . >= 7 then "High" elif . >= 4 then "Medium" else "Low" end]
+              | group_by(.) | map("| \(.[0]) | \(length) |") | .[]' "$1"
+          }
+          {
+            echo "## Grype (SCA) - gate: Critical no aceptado (VEX + excepciones)"
+            echo ""
+            echo "| Severidad (tras VEX y excepciones) | Cantidad |"
+            echo "|---|---|"
+            [ -f grype.sarif ] && sev grype.sarif
+            echo ""
+            echo "| Severidad (escaneo completo, informativo) | Cantidad |"
+            echo "|---|---|"
+            [ -f grype-completo.sarif ] && sev grype-completo.sarif
+            if [ -f licencias.json ]; then
               echo ""
-              echo "| Severity | Count |"
-              echo "|---|---|"
-              jq -r '.runs[0] as $r
-                | ($r.tool.driver.rules | map({(.id): (.properties["security-severity"] | tonumber)}) | add) as $sev
-                | [$r.results[] | $sev[.ruleId]
-                   | if . >= 9 then "Critical" elif . >= 7 then "High" elif . >= 4 then "Medium" else "Low" end]
-                | group_by(.) | map("| \(.[0]) | \(length) |") | .[]' grype.sarif
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
+              echo "## Licencias (Trivy) - gate: falla con categoria forbidden"
+              echo ""
+              echo "| Categoria | Componentes | Accion |"
+              echo "|---|---|---|"
+              jq -r '[.Results[]?.Licenses[]? | .Category] | group_by(.)
+                | map("| \(.[0]) | \(length) | \(if .[0] == "forbidden" then "Bloquea" else "Solo avisa" end) |") | .[]' licencias.json
+              echo ""
+              echo "Licencias no reconocidas (revision manual):"
+              echo ""
+              jq -r '[.Results[]?.Licenses[]? | select(.Category == "unknown") | "- `\(.PkgName)`: \(.Name)"] | unique | .[]' licencias.json
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload Grype SARIF
+      - name: Subir reportes SCA
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: grype.sarif
-          path: grype.sarif
+          path: |
+            grype.sarif
+            grype-completo.sarif
+            licencias.json
           if-no-files-found: warn
           retention-days: 14
 

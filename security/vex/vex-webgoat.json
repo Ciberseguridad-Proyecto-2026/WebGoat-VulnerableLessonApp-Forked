@@ -3,8 +3,8 @@
   "@id": "https://github.com/Pablokill2004/WebGoat-VulnerableLessonApp-Forked/blob/main/security/vex/vex-webgoat.json",
   "author": "Equipo SSDLC OWASP WebGoat - Christian Sosa (Fase 4)",
   "role": "Document Creator",
-  "timestamp": "2026-11-17T23:30:00Z",
-  "version": 1,
+  "timestamp": "2026-11-29T22:30:00Z",
+  "version": 2,
   "tooling": "Manual analysis on Syft 1.57.2 SBOM + Grype 0.122.0 + Dependency-Track 4.14.6",
   "statements": [
     {
@@ -104,6 +104,28 @@
       ],
       "status": "affected",
       "action_statement": "Same entry point as CVE-2013-7285: XStream.fromXML(payload) on user input, with no security framework and no allow-list. Treated as affected even though the specific gadget chain depends on JDK internal classes and was not reproduced on JDK 25. Priority P1 because it is in CISA KEV (added 2023-03-10) with EPSS 0.98. Same compensating controls as CVE-2013-7285 (isolated, localhost-only deployment) until the lesson's fate is decided in Fase 7."
+    },
+    {
+      "vulnerability": {
+        "name": "CVE-2026-133325",
+        "description": "Apache Tomcat: un nodo no autenticado puede unirse a un cluster que usa TLS 1.3 con TLS-PSK (CWE-322). Afecta a 11.0.28-11.0.29; corregido en 11.0.30."
+      },
+      "products": [
+        {
+          "@id": "pkg:maven/org.owasp.webgoat/webgoat@2026.6-SNAPSHOT",
+          "subcomponents": [
+            {
+              "@id": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+            }
+          ]
+        },
+        {
+          "@id": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29"
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_present",
+      "impact_statement": "La falla esta en la comunicacion de cluster de Tomcat (catalina-tribes / catalina-ha) con TLS 1.3 + TLS-PSK. WebGoat usa Tomcat embebido de Spring Boot sin clustering: tomcat-embed-core 11.0.29 solo trae la interfaz org.apache.catalina.Cluster, el JAR ejecutable no contiene catalina-tribes ni catalina-ha (verificado listando BOOT-INF/lib y las clases del jar) y no hay configuracion de cluster ni TLS-PSK en la aplicacion. Revisar y actualizar a Tomcat 11.0.30 cuando se publique en Maven Central (Dependabot lo propondra)."
     }
   ]
 }
