@@ -1,0 +1,99 @@
+# .zap/plan.yaml - Escaneo DAST autenticado con ZAP Automation Framework
+#
+# Objetivo: Solo la instancia propia del equipo (contenedor local o del pipeline).
+# Objetivo fijo: http://webgoat:8080/WebGoat (contenedor "webgoat" en el pipeline;
+# en local se usa el alias de red "webgoat"). ZAP no sustituye variables en la
+# URL de verificacion de la autenticacion (pollUrl), por eso no se usa ${TARGET}.
+# Variables de entorno requeridas (nunca se versionan credenciales):
+#   ZAP_USER -> usuario de prueba creado solo para el escaneo
+#   ZAP_PASS -> contrasena aleatoria de ese usuario
+#
+# Flujo: login por formulario -> spider clasico + Ajax spider (las lecciones se
+# cargan con JavaScript) -> escaneo pasivo -> escaneo activo acotado -> reportes.
+
+env:
+  contexts:
+    - name: webgoat
+      urls:
+        - http://webgoat:8080/WebGoat/start.mvc
+      includePaths:
+        - "http://webgoat:8080/WebGoat.*"
+      excludePaths:
+        - ".*/logout.*"                # no cerrar la sesion durante el escaneo
+        - ".*/register\\.mvc.*"        # no crear usuarios en masa
+      authentication:
+        method: form
+        parameters:
+          loginPageUrl: http://webgoat:8080/WebGoat/login
+          loginRequestUrl: http://webgoat:8080/WebGoat/login
+          loginRequestBody: "username={%username%}&password={%password%}"
+        verification:
+          method: poll
+          pollUrl: http://webgoat:8080/WebGoat/service/lessonmenu.mvc
+          pollFrequency: 60
+          pollUnits: requests
+          loggedInRegex: "\\Qapplication/json\\E"
+          loggedOutRegex: "(?i)location:.*/login"
+      sessionManagement:
+        method: cookie
+      users:
+        - name: zapscanner
+          credentials:
+            username: ${ZAP_USER}
+            password: ${ZAP_PASS}
+  parameters:
+    failOnError: true
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  - type: passiveScan-config
+    parameters:
+      maxAlertsPerRule: 10
+
+  - type: spider
+    parameters:
+      context: webgoat
+      user: zapscanner
+      url: http://webgoat:8080/WebGoat/start.mvc
+      maxDuration: 5
+
+  - type: spiderAjax
+    parameters:
+      context: webgoat
+      user: zapscanner
+      url: http://webgoat:8080/WebGoat/start.mvc
+      browserId: firefox-headless
+      maxDuration: 5
+      numberOfBrowsers: 2 
+
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 5
+
+  - type: activeScan
+    parameters:
+      context: webgoat
+      user: zapscanner
+      maxRuleDurationInMins: 2       # acotado: ninguna regla corre mas de 2 min
+      maxScanDurationInMins: 25      # acotado: el escaneo activo no pasa de 25 min
+    policyDefinition:
+      rules:
+        - id: 40026                  # DOM XSS: requiere navegador y se cuelga en local (emulacion amd64)
+          strength: medium
+          threshold: "off"
+
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap-autenticado.html
+      reportTitle: "WebGoat - ZAP escaneo autenticado"
+    risks: [high, medium, low, info]
+
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap-autenticado.json
+    risks: [high, medium, low, info]
