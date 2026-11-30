@@ -1,0 +1,12 @@
+# ANTES (linea base, solo para el escaneo de IaC; no se usa para desplegar).
+# Transcripcion a compose del despliegue original documentado en el README de WebGoat:
+#   docker run -it -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 webgoat/webgoat
+# El despliegue endurecido esta en infra/docker-compose.yml.
+services:
+  webgoat:
+    image: webgoat/webgoat
+    stdin_open: true
+    tty: true
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:9090:9090"

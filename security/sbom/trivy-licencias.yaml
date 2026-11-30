@@ -1,0 +1,44 @@
+# Politica de licencias para el job sca (trivy sbom --scanners license)
+# Responsable: Christian Sosa
+#
+# Umbral: el gate falla (exit 1) si algun componente del SBOM tiene una licencia de la lista
+# "forbidden" (Trivy la reporta con severidad CRITICAL). Las demas categorias solo avisan.
+#
+# Justificacion: WebGoat se distribuye como JAR y como imagen bajo GPL-2.0-or-later.
+#   - forbidden: licencias de red (AGPL), no libres o no comerciales (SSPL, BUSL, Elastic,
+#     Commons Clause, CC-BY-NC*) incompatibles con redistribuir la imagen bajo GPL-2.0.
+#   - restricted (GPL/LGPL): compatibles con la licencia del proyecto. Solo avisan.
+#   - reciprocal (EPL, MPL), notice y permissive: avisan / se aceptan.
+#   - unknown: Trivy no reconoce el texto (casi siempre una URL en el pom de la dependencia).
+#     Avisan y se revisan a mano; se listan en el resumen del job.
+license:
+  forbidden:
+    - AGPL-1.0
+    - AGPL-1.0-only
+    - AGPL-1.0-or-later
+    - AGPL-3.0
+    - AGPL-3.0-only
+    - AGPL-3.0-or-later
+    - SSPL-1.0
+    - BUSL-1.1
+    - Elastic-2.0
+    - Commons-Clause
+    - CC-BY-NC-1.0
+    - CC-BY-NC-2.0
+    - CC-BY-NC-2.5
+    - CC-BY-NC-3.0
+    - CC-BY-NC-4.0
+    - CC-BY-NC-ND-1.0
+    - CC-BY-NC-ND-2.0
+    - CC-BY-NC-ND-2.5
+    - CC-BY-NC-ND-3.0
+    - CC-BY-NC-ND-4.0
+    - CC-BY-NC-SA-1.0
+    - CC-BY-NC-SA-2.0
+    - CC-BY-NC-SA-2.5
+    - CC-BY-NC-SA-3.0
+    - CC-BY-NC-SA-4.0
+    - Facebook-2-Clause
+    - Facebook-3-Clause
+    - Facebook-Examples
+    - WTFPL

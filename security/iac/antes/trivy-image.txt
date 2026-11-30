@@ -1,0 +1,1120 @@
+
+Report Summary
+
+┌─────────────────────────────────┬────────┬─────────────────┐
+│             Target              │  Type  │ Vulnerabilities │
+├─────────────────────────────────┼────────┼─────────────────┤
+│ webgoat:original (ubuntu 24.04) │ ubuntu │       242       │
+├─────────────────────────────────┼────────┼─────────────────┤
+│ home/webgoat/webgoat.jar        │  jar   │       37        │
+└─────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+webgoat:original (ubuntu 24.04)
+===============================
+Total: 242 (LOW: 13, MEDIUM: 229, HIGH: 0, CRITICAL: 0)
+
+┌───────────────────────────┬─────────────────┬──────────┬──────────┬─────────────────────────┬──────────────────┬──────────────────────────────────────────────────────────────┐
+│          Library          │  Vulnerability  │ Severity │  Status  │    Installed Version    │  Fixed Version   │                            Title                             │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ binutils                  │ CVE-2025-11495  │ MEDIUM   │ fixed    │ 2.42-4ubuntu2.10        │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│ binutils-common           │ CVE-2025-11495  │ MEDIUM   │          │                         │                  │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│ binutils-x86-64-linux-gnu │ CVE-2025-11495  │ MEDIUM   │          │                         │                  │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ bsdutils                  │ CVE-2026-76642  │ MEDIUM   │ affected │ 1:2.39.3-9ubuntu6.6     │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┤          │          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ dash                      │ CVE-2026-102473 │          │          │ 0.5.12-6ubuntu5         │                  │ dash: dash: Super-polynomial backtracking in pmatch when     │
+│                           │                 │          │          │                         │                  │ libc fnmatch is disabled                                     │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-102473                  │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-102474 │          │          │                         │                  │ dash: dash: Heap out-of-bounds write in conv_escape via      │
+│                           │                 │          │          │                         │                  │ undersized Unicode escape reservation...                     │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-102474                  │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ gpgv                      │ CVE-2026-105712 │ LOW      │          │ 2.4.4-2ubuntu17.6       │                  │ gnupg2: gnupg: Arbitrary file overwrite via symlink          │
+│                           │                 │          │          │                         │                  │ traversal in gpgtar                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-105712                  │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libbinutils               │ CVE-2025-11495  │ MEDIUM   │ fixed    │ 2.42-4ubuntu2.10        │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libblkid1                 │ CVE-2026-76642  │ MEDIUM   │ affected │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┤          ├──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libctf-nobfd0             │ CVE-2025-11495  │          │ fixed    │ 2.42-4ubuntu2.10        │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│ libctf0                   │ CVE-2025-11495  │ MEDIUM   │          │                         │                  │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libexpat1                 │ CVE-2025-66382  │ MEDIUM   │ affected │ 2.6.1-2ubuntu0.6        │                  │ libexpat: libexpat: Denial of service via crafted file       │
+│                           │                 │          │          │                         │                  │ processing                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-66382                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-102633 │          │ fixed    │                         │ 2.6.1-2ubuntu0.7 │ expat: expat: Denial of Service via integer overflow in      │
+│                           │                 │          │          │                         │                  │ expat_realloc                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-102633                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-113351 │          │          │                         │                  │ expat: expat: Denial of Service via improper memory tracking │
+│                           │                 │          │          │                         │                  │ in XML_ParserReset                                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-113351                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-115506 │          │          │                         │                  │ expat: expat: Denial of Service via delayed entity           │
+│                           │                 │          │          │                         │                  │ amplification detection                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-115506                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-117610 │          │          │                         │                  │ expat: expat: Denial of Service via NULL pointer dereference │
+│                           │                 │          │          │                         │                  │ in external entity...                                        │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-117610                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-118370 │          │          │                         │                  │ expat: expat: Denial of Service via integer overflow during  │
+│                           │                 │          │          │                         │                  │ XML attribute parsing...                                     │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-118370                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-124317 │          │          │                         │                  │ libexpat through 2.10.0 contains an out-of-bounds read       │
+│                           │                 │          │          │                         │                  │ vulnerability i ...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-124317                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-128241 │          │          │                         │                  │ The xmlwf tool in libexpat through 2.10.0 contains a symlink │
+│                           │                 │          │          │                         │                  │ following ......                                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-128241                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-134703 │          │          │                         │                  │ libexpat through 2.10.0 contains an improper Unicode         │
+│                           │                 │          │          │                         │                  │ handling vulnerab ...                                        │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-134703                  │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-77214  │          │          │                         │                  │ expat: expat: Information disclosure via heap buffer         │
+│                           │                 │          │          │                         │                  │ over-read in XML_ParseBuffer                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-77214                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-93990  │          │          │                         │                  │ expat: Expat: XML Injection via Malformed UTF-16 Input       │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-93990                   │
+├───────────────────────────┼─────────────────┤          ├──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libgnutls30t64            │ CVE-2026-67693  │          │ affected │ 3.8.3-1.1ubuntu3.6      │                  │ gnutls: gnutls: Information disclosure via contradictory Key │
+│                           │                 │          │          │                         │                  │ Usage and Extended Key Usage...                              │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-67693                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-88647  │          │          │                         │                  │ gnutls: gnutls: Information disclosure via hostname          │
+│                           │                 │          │          │                         │                  │ verification bypass                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-88647                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-88648  │          │          │                         │                  │ gnutls: gnutls: Cross-domain certificate restriction bypass  │
+│                           │                 │          │          │                         │                  │ via incomplete X.509 validation                              │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-88648                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-95184  │          │          │                         │                  │ gnutls: gnutls: legitimate user certificates incorrectly     │
+│                           │                 │          │          │                         │                  │ rejected causing denial of service                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-95184                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-95210  │          │          │                         │                  │ gnutls: gnutls: certificates with invalid extensions         │
+│                           │                 │          │          │                         │                  │ incorrectly accepted                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-95210                   │
+├───────────────────────────┼─────────────────┤          ├──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libgprofng0               │ CVE-2025-11495  │          │ fixed    │ 2.42-4ubuntu2.10        │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libmount1                 │ CVE-2026-76642  │ MEDIUM   │ affected │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┤          ├──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsframe1                │ CVE-2025-11495  │          │ fixed    │ 2.42-4ubuntu2.10        │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils Linker heap-based overflow            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-11495                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69644  │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted binary     │
+│                           │                 │          │          │                         │                  │ with malformed DWARF debug...                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69644                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69645  │          │          │                         │                  │ binutils: Binutils objdump: Denial of Service via crafted    │
+│                           │                 │          │          │                         │                  │ DWARF debug information                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69645                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69646  │          │          │                         │                  │ binutils: Binutils: Denial of Service via malformed DWARF    │
+│                           │                 │          │          │                         │                  │ debug_rnglists data                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69646                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-69652  │          │          │                         │                  │ binutils: abort in readelf via crafted ELF binary with       │
+│                           │                 │          │          │                         │                  │ malformed DWARF abbrev...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-69652                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-15003  │          │          │                         │                  │ binutils: GNU Binutils: Heap-buffer-overflow in linker leads │
+│                           │                 │          │          │                         │                  │ to information disclosure and denial...                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-15003                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-19548  │          │          │                         │                  │ binutils: binutils: Multiple Use-After-Free in               │
+│                           │                 │          │          │                         │                  │ add_archive_element via LTO plugin processing                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-19548                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3441   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure via specially │
+│                           │                 │          │          │                         │                  │ crafted XCOFF object file                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3441                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-3442   │          │          │                         │                  │ binutils: GNU Binutils: Information disclosure or denial of  │
+│                           │                 │          │          │                         │                  │ service via out-of-bounds read...                            │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-3442                    │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-4647   │          │          │                         │                  │ binutils: Out-of-Bounds Read in XCOFF Relocation Processing  │
+│                           │                 │          │          │                         │                  │ in GNU Binutils BFD Library...                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-4647                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6844   │          │ affected │                         │                  │ binutils: Binutils: Denial of Service vulnerabilities in     │
+│                           │                 │          │          │                         │                  │ readelf via crafted ELF files...                             │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6844                    │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6845   │          │          │                         │                  │ binutils: Binutils: Denial of Service via crafted ELF file   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6845                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-6846   │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: Binutils: Arbitrary code execution via malformed   │
+│                           │                 │          │          │                         │                  │ XCOFF object file processing                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-6846                    │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90801  │          │ affected │                         │                  │ binutils: GNU Binutils ld: Buffer overflow in cache_bwrite   │
+│                           │                 │          │          │                         │                  │ via nbytes manipulation                                      │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90801                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90802  │          │          │                         │                  │ binutils: GNU Binutils: Denial of service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference in ld...                                         │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90802                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90803  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils ld: Buffer Overflow via Malformed     │
+│                           │                 │          │          │                         │                  │ Relocation                                                   │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90803                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90804  │          │ affected │                         │                  │ binutils: GNU Binutils: Buffer overflow in Eh Frame Section  │
+│                           │                 │          │          │                         │                  │ Handler can lead...                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90804                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90828  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ elf_orphan_compatible function                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90828                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90829  │          │ affected │                         │                  │ binutils: GNU Binutils: Null pointer dereference via         │
+│                           │                 │          │          │                         │                  │ SHT_GROUP Section manipulation                               │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90829                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90830  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference in...                                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90830                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-90831  │          │          │                         │                  │ binutils: GNU Binutils: Memory corruption via local          │
+│                           │                 │          │          │                         │                  │ manipulation of ELF String Table...                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-90831                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91779  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91779                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91780  │          │          │                         │                  │ binutils: GNU Binutils: Local denial of service via null     │
+│                           │                 │          │          │                         │                  │ pointer dereference                                          │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91780                   │
+│                           ├─────────────────┤          ├──────────┤                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91781  │          │ fixed    │                         │ 2.42-4ubuntu2.11 │ binutils: GNU Binutils: Local denial of service              │
+│                           │                 │          │          │                         │                  │ vulnerability                                                │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91781                   │
+│                           ├─────────────────┤          │          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-91782  │          │          │                         │                  │ binutils: GNU Binutils: Denial of Service via null pointer   │
+│                           │                 │          │          │                         │                  │ dereference                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-91782                   │
+│                           ├─────────────────┼──────────┤          │                         │                  ├──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2025-1150   │ LOW      │          │                         │                  │ binutils: GNU Binutils ld libbfd.c bfd_malloc memory leak    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2025-1150                    │
+├───────────────────────────┼─────────────────┼──────────┼──────────┼─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsmartcols1             │ CVE-2026-76642  │ MEDIUM   │ affected │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┤          │          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libsystemd0               │ CVE-2026-121876 │          │          │ 255.4-1ubuntu8.18       │                  │ sandboxed-containers: kernel: systemd-gpt-auto-generator:    │
+│                           │                 │          │          │                         │                  │ Guest Data Leakage in Confidential Computing (Sandboxed      │
+│                           │                 │          │          │                         │                  │ Containers)                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-121876                  │
+│                           ├─────────────────┼──────────┤          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-40228  │ LOW      │          │                         │                  │ systemd: systemd-journald: Unintended output to user         │
+│                           │                 │          │          │                         │                  │ terminals via logger command                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-40228                   │
+├───────────────────────────┼─────────────────┼──────────┤          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libudev1                  │ CVE-2026-121876 │ MEDIUM   │          │                         │                  │ sandboxed-containers: kernel: systemd-gpt-auto-generator:    │
+│                           │                 │          │          │                         │                  │ Guest Data Leakage in Confidential Computing (Sandboxed      │
+│                           │                 │          │          │                         │                  │ Containers)                                                  │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-121876                  │
+│                           ├─────────────────┼──────────┤          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-40228  │ LOW      │          │                         │                  │ systemd: systemd-journald: Unintended output to user         │
+│                           │                 │          │          │                         │                  │ terminals via logger command                                 │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-40228                   │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ libuuid1                  │ CVE-2026-76642  │ MEDIUM   │          │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ login                     │ CVE-2024-56433  │ LOW      │          │ 1:4.13+dfsg1-4ubuntu3.2 │                  │ shadow-utils: Default subordinate ID configuration in        │
+│                           │                 │          │          │                         │                  │ /etc/login.defs could lead to compromise                     │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ mount                     │ CVE-2026-76642  │ MEDIUM   │          │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ passwd                    │ CVE-2024-56433  │ LOW      │          │ 1:4.13+dfsg1-4ubuntu3.2 │                  │ shadow-utils: Default subordinate ID configuration in        │
+│                           │                 │          │          │                         │                  │ /etc/login.defs could lead to compromise                     │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2024-56433                   │
+├───────────────────────────┼─────────────────┼──────────┤          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ tar                       │ CVE-2026-18477  │ MEDIUM   │          │ 1.35+dfsg-3ubuntu0.4    │                  │ tar: tar: TOCTOU in incremental dumpdir 'X' rename handling  │
+│                           │                 │          │          │                         │                  │ allows restore path...                                       │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-18477                   │
+│                           ├─────────────────┤          │          │                         ├──────────────────┼──────────────────────────────────────────────────────────────┤
+│                           │ CVE-2026-18508  │          │          │                         │                  │ tar: tar: --one-top-level hardlink targets not confined to   │
+│                           │                 │          │          │                         │                  │ top-level directory enabling arbitrary...                    │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-18508                   │
+├───────────────────────────┼─────────────────┤          │          ├─────────────────────────┼──────────────────┼──────────────────────────────────────────────────────────────┤
+│ util-linux                │ CVE-2026-76642  │          │          │ 2.39.3-9ubuntu6.6       │                  │ util-linux: util-linux: failed external mount helper still   │
+│                           │                 │          │          │                         │                  │ runs privileged X-mount post-hooks                           │
+│                           │                 │          │          │                         │                  │ https://avd.aquasec.com/nvd/cve-2026-76642                   │
+└───────────────────────────┴─────────────────┴──────────┴──────────┴─────────────────────────┴──────────────────┴──────────────────────────────────────────────────────────────┘
+
+Java (jar)
+==========
+Total: 37 (LOW: 0, MEDIUM: 14, HIGH: 22, CRITICAL: 1)
+
+┌────────────────────────────────────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│                    Library                     │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├────────────────────────────────────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ com.thoughtworks.xstream:xstream (webgoat.jar) │ CVE-2013-7285  │ CRITICAL │ fixed  │ 1.4.5             │ 1.4.7, 1.4.11 │ XStream: remote code execution due to insecure XML           │
+│                                                │                │          │        │                   │               │ deserialization                                              │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2013-7285                    │
+│                                                ├────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2016-3674  │ HIGH     │        │                   │ 1.4.9         │ XStream: enabled processing of external entities             │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2016-3674                    │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2017-7957  │          │        │                   │ 1.4.10        │ XStream: DoS when unmarshalling void type                    │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2017-7957                    │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2020-26217 │          │        │                   │ 1.4.14-java7  │ XStream: remote code execution due to insecure XML           │
+│                                                │                │          │        │                   │               │ deserialization when relying on...                           │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2020-26217                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21341 │          │        │                   │ 1.4.16        │ XStream: allow a remote attacker to cause DoS only by        │
+│                                                │                │          │        │                   │               │ manipulating the...                                          │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21341                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-29505 │          │        │                   │ 1.4.17        │ XStream: remote command execution attack by manipulating the │
+│                                                │                │          │        │                   │               │ processed input stream                                       │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-29505                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39139 │          │        │                   │ 1.4.18        │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of Xalan xsltc.trax.TemplatesImpl                            │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39139                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39141 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.xml.internal.ws.client.sei.*                      │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39141                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39144 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of sun.tracing.*                                             │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39144                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39145 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.jndi.ldap.LdapBindingEnumeration                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39145                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39146 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of javax.swing.UIDefaults$ProxyLazyValue                     │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39146                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39147 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.jndi.ldap.LdapSearchEnumeration                   │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39147                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39148 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.jndi.toolkit.dir.ContextEnumerator                │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39148                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39149 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.corba.*                                           │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39149                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39150 │          │        │                   │               │ xstream: Server-side request forgery (SSRF) via unsafe       │
+│                                                │                │          │        │                   │               │ deserialization of com.sun.xml.internal.ws.client.sei.*      │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39150                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39151 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of com.sun.jndi.ldap.LdapBindingEnumeration                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39151                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39152 │          │        │                   │               │ xstream: Server-side request forgery (SSRF) via unsafe       │
+│                                                │                │          │        │                   │               │ deserialization of                                           │
+│                                                │                │          │        │                   │               │ jdk.nashorn.internal.runtime.Source$URLData                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39152                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39153 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of Xalan xsltc.trax.TemplatesImpl                            │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39153                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39154 │          │        │                   │               │ xstream: Arbitrary code execution via unsafe deserialization │
+│                                                │                │          │        │                   │               │ of javax.swing.UIDefaults$ProxyLazyValue                     │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39154                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-43859 │          │        │                   │ 1.4.19        │ xstream: Injecting highly recursive collections or maps can  │
+│                                                │                │          │        │                   │               │ cause a DoS                                                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-43859                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2022-40151 │          │        │                   │ 1.4.20        │ xstream: Xstream to serialise XML data was vulnerable to     │
+│                                                │                │          │        │                   │               │ Denial of Service...                                         │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-40151                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2022-41966 │          │        │                   │               │ xstream: Denial of Service by injecting recursive            │
+│                                                │                │          │        │                   │               │ collections or maps based on...                              │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2022-41966                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2024-47072 │          │        │                   │ 1.4.21        │ com.thoughtworks.xstream: XStream is vulnerable to a Denial  │
+│                                                │                │          │        │                   │               │ of Service attack due to...                                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2024-47072                   │
+│                                                ├────────────────┼──────────┤        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2020-26258 │ MEDIUM   │        │                   │ 1.4.15        │ XStream: Server-Side Forgery Request vulnerability can be    │
+│                                                │                │          │        │                   │               │ activated when unmarshalling                                 │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2020-26258                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2020-26259 │          │        │                   │               │ XStream: arbitrary file deletion on the local host when      │
+│                                                │                │          │        │                   │               │ unmarshalling                                                │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2020-26259                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21342 │          │        │                   │ 1.4.16        │ XStream: SSRF via crafted input stream                       │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21342                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21343 │          │        │                   │               │ XStream: arbitrary file deletion on the local host via       │
+│                                                │                │          │        │                   │               │ crafted input stream...                                      │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21343                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21344 │          │        │                   │               │ XStream: Unsafe deserizaliation of                           │
+│                                                │                │          │        │                   │               │ javax.sql.rowset.BaseRowSet                                  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21344                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21345 │          │        │                   │               │ XStream: Unsafe deserizaliation of                           │
+│                                                │                │          │        │                   │               │ com.sun.corba.se.impl.activation.ServerTableEntry            │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21345                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21346 │          │        │                   │               │ XStream: Unsafe deserizaliation of sun.swing.SwingLazyValue  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21346                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21347 │          │        │                   │               │ XStream: Unsafe deserizaliation of                           │
+│                                                │                │          │        │                   │               │ com.sun.tools.javac.processing.JavacProcessingEnvironment    │
+│                                                │                │          │        │                   │               │ NameProcessIterator                                          │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21347                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21348 │          │        │                   │               │ XStream: ReDoS vulnerability                                 │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21348                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21349 │          │        │                   │               │ XStream: SSRF can be activated unmarshalling with XStream to │
+│                                                │                │          │        │                   │               │ access data streams...                                       │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21349                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21350 │          │        │                   │               │ XStream: Unsafe deserizaliation of                           │
+│                                                │                │          │        │                   │               │ com.sun.org.apache.bcel.internal.util.ClassLoader            │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21350                   │
+│                                                ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-21351 │          │        │                   │               │ XStream: allow a remote attacker to load and execute         │
+│                                                │                │          │        │                   │               │ arbitrary code from...                                       │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-21351                   │
+│                                                ├────────────────┤          │        │                   ├───────────────┼──────────────────────────────────────────────────────────────┤
+│                                                │ CVE-2021-39140 │          │        │                   │ 1.4.18        │ xstream: Infinite loop DoS via unsafe deserialization of     │
+│                                                │                │          │        │                   │               │ sun.reflect.annotation.AnnotationInvocationHandler           │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2021-39140                   │
+├────────────────────────────────────────────────┼────────────────┤          │        ├───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ org.apache.commons:commons-lang3 (webgoat.jar) │ CVE-2025-48924 │          │        │ 3.14.0            │ 3.18.0        │ commons-lang/commons-lang: org.apache.commons/commons-lang3: │
+│                                                │                │          │        │                   │               │ Uncontrolled Recursion vulnerability in Apache Commons Lang  │
+│                                                │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-48924                   │
+└────────────────────────────────────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘

@@ -71,7 +71,7 @@
     <commons-collections.version>3.2.1</commons-collections.version>
     <commons-compress.version>1.28.0</commons-compress.version>
     <commons-io.version>2.22.0</commons-io.version>
-    <commons-lang3.version>3.14.0</commons-lang3.version>
+    <commons-lang3.version>3.20.0</commons-lang3.version>
     <commons-text.version>1.15.0</commons-text.version>
     <guava.version>33.7.2-jre</guava.version>
     <jacoco.version>0.8.11</jacoco.version>
@@ -98,6 +98,8 @@
          Groovy 5 that Spring Boot 4 ships (5.x targets Groovy 4 and fails at runtime). -->
     <rest-assured.version>6.2.0</rest-assured.version>
     <spotless-maven-plugin.version>3.10.3</spotless-maven-plugin.version>
+    <!-- Fase 7 (Christian Sosa): Tomcat 11.0.27 de Spring Boot 4.1.2 tiene CVE-2026-116561 y CVE-2026-118028 (Critical) -->
+    <tomcat.version>11.0.29</tomcat.version>
     <waittimeForServerStart>60</waittimeForServerStart>
     <webdriver.version>6.4.0</webdriver.version>
     <webgoat.context>/WebGoat</webgoat.context>
