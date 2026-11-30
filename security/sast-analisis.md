@@ -22,7 +22,7 @@ jobs `secretos` y `sast` en el pipeline, criterio de bloqueo y análisis de los 
 | SAST | Semgrep CLI **1.185.0** (versión fija vía `pipx`) | job `sast` |
 | Reglas SAST públicas | `p/java` y `p/owasp-top-ten` (Semgrep Registry) | job `sast` |
 | Reglas SAST propias | 3 reglas del equipo | `.semgrep/reglas-sast.yml` |
-| SAST en el IDE | Extensión oficial **Semgrep** para VS Code (`p/java`) | captura en `security/vscode-semgrep-sqli.png` |
+| SAST en el IDE | Extensión oficial **Semgrep** para VS Code (`p/java`) | captura en `security/pipeline/capturas/sast-01-vscode-semgrep-sqli.png` |
 
 ### 1.1 Controles de seguridad del propio pipeline
 
@@ -49,34 +49,24 @@ jobs `secretos` y `sast` en el pipeline, criterio de bloqueo y análisis de los 
 | Job | Qué analiza | **Bloquea (falla el check)** | Solo avisa | Justificación |
 |---|---|---|---|---|
 | `secretos` | Solo los commits nuevos del PR (`base..head`) con Gitleaks | Cualquier secreto detectado (exit code 1) | — | Un secreto filtrado es de explotación inmediata y no se puede "des-publicar". Se escanean solo los commits del PR porque WebGoat incluye a propósito secretos de ejemplo en sus lecciones; escanear todo el historial bloquearía siempre por algo que no introdujo el PR. |
-| `sast` | Todo el código con `p/java` + `p/owasp-top-ten` + reglas propias | ≥ 1 hallazgo de severidad **ERROR** (SARIF `level: error`) | WARNING e INFO | ERROR agrupa las clases de vulnerabilidad de alto impacto y alta confianza (inyección SQL, XXE, path traversal, SSRF). Los WARNING tienen más falsos positivos (p. ej. credenciales en datos de prueba) y bloquearlos generaría fatiga de alertas. |
+| `sast` | **Diff-aware:** solo lo que cambia el PR respecto a su commit base (`semgrep --baseline-commit`), con `p/java` + `p/owasp-top-ten` + reglas propias. El escaneo completo se conserva como reporte informativo (`semgrep-completo.sarif`) | ≥ 1 hallazgo de severidad **ERROR nuevo** introducido por el PR | WARNING, INFO y todos los hallazgos preexistentes | ERROR agrupa las clases de vulnerabilidad de alto impacto y alta confianza (inyección SQL, XXE, path traversal, SSRF). Se bloquea solo lo nuevo porque los 21 ERROR de las lecciones son intencionales y no se corrigen; bloquearlos impediría cualquier merge sin aportar seguridad (cambio del PR #15). |
 
 El reporte `semgrep.sarif` se sube como artefacto **antes** de evaluar el gate (`if: always()`), así queda disponible
 aunque el job falle. El gate escribe un resumen por severidad en la página del run (`$GITHUB_STEP_SUMMARY`).
 
 ### 2.1 Protección de la rama `main`
 
-Regla de protección clásica aplicada a `main`:
+**Estado actual (entrega final):** 2 aprobaciones, los **7 checks obligatorios** (`secretos`, `sast`, `sca`, `build`, `iac`, `dast`, `publicacion`) y **sin bypass**, ni para administradores. Detalle y capturas: [`politica-de-bloqueo.md`](politica-de-bloqueo.md#5-protección-de-la-rama-main).
 
-| Configuración | Valor | Propósito |
-|---|---|---|
-| Require a pull request before merging | Activo, 2 aprobaciones requeridas | Nadie sube cambios directo a `main`; revisión por pares obligatoria. |
-| Require status checks to pass before merging | `secretos`, `sast`, `sca` | Los gates de seguridad son obligatorios para hacer merge. |
-| Do not allow bypassing the above settings | Desactivado | Excepción documentada. |
+**Historial (avance del 18-nov):** la regla solo exigía `secretos`, `sast` y `sca`, y el bypass estaba permitido para el administrador, porque `sast` (22 ERROR) y `sca` (Critical de XStream) fallaban siempre por las vulnerabilidades intencionales de WebGoat. Esa excepción se cerró en la Fase 7 con el SAST diff-aware (PR #15) y el VEX en Grype (PRs #17 y #23). Las capturas siguientes corresponden a ese estado inicial:
 
-**Excepción documentada:** WebGoat es intencionalmente vulnerable, por lo que `sast` (22 hallazgos ERROR) y `sca`
-(vulnerabilidades críticas) fallan siempre en esta etapa; esto demuestra que los gates son reales. Para poder
-integrar los entregables del avance en `main`, solo el administrador del repositorio puede hacer merge omitiendo
-los checks fallidos, de forma consciente y revisada. Esta excepción se revisará en la Fase 7, cuando se
-corrijan hallazgos y se evalúe el escaneo diferencial (bloquear solo hallazgos nuevos).
+![Regla de protección creada para main](pipeline/capturas/proteccion-avance-01.jpeg)
 
-![Regla de protección creada para main](branch-protection-main-1.jpeg)
+![Checks de seguridad requeridos](pipeline/capturas/proteccion-avance-02.jpeg)
 
-![Checks de seguridad requeridos](branch-protection-main-2.jpeg)
+![Pull request y aprobaciones obligatorias](pipeline/capturas/proteccion-avance-03.jpeg)
 
-![Pull request y aprobaciones obligatorias](branch-protection-main-3.jpeg)
-
-![Bypass permitido solo para administradores](branch-protection-main-4.jpeg)
+![Bypass permitido solo para administradores](pipeline/capturas/proteccion-avance-04.jpeg)
 ---
 
 ## 3. Evidencia de ejecución (PR #11)
@@ -94,19 +84,19 @@ Artefactos generados y descargables: `semgrep.sarif`, `gitleaks.sarif`, `sbom.cd
 
 **Checks de seguridad en el PR:**
 
-![Checks del PR #11](pr-checks-sast.png)
+![Checks del PR #11](pipeline/capturas/sast-02-pr-checks-sast.png)
 
 **Artefacto SARIF descargable:**
 
-![Artefactos del run](pr-artifacts-sarif.png)
+![Artefactos del run](pipeline/capturas/sast-04-pr-artifacts-sarif.png)
 
 **Resumen del gate SAST:**
 
-![Resumen del gate SAST](pr-sast-summary.png)
+![Resumen del gate SAST](pipeline/capturas/sast-03-pr-sast-summary.png)
 
 **Hallazgo en VS Code (extensión Semgrep):** inyección SQL en `SqlInjectionLesson5a.java`, línea 52.
 
-![Semgrep en VS Code](vscode-semgrep-sqli.png)
+![Semgrep en VS Code](pipeline/capturas/sast-01-vscode-semgrep-sqli.png)
 
 ### 3.1 Distribución de los hallazgos ERROR (22)
 

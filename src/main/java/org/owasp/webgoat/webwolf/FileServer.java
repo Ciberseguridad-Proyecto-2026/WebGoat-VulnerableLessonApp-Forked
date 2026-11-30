@@ -12,6 +12,7 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
@@ -83,16 +84,26 @@ public class FileServer {
           new ModelMap().addAttribute("uploadSuccess", NOTHING_TO_UPLOAD));
     }
 
-    var destinationDir = new File(fileLocation, username);
-    destinationDir.mkdirs();
+    // Remediacion SAST (Semgrep tainted-file-path): el nombre del archivo lo controla el
+    // cliente. Se conserva solo el nombre (sin rutas) y se verifica que el destino quede
+    // dentro de la carpeta del usuario, para no escribir en el sistema de archivos del host.
+    var destinationDir = Path.of(fileLocation, username).toAbsolutePath().normalize();
+    var fileName = Path.of(multipartFile.getOriginalFilename()).getFileName();
+    var destinationFile = destinationDir.resolve(fileName.toString()).normalize();
+    if (!destinationFile.startsWith(destinationDir) || destinationFile.equals(destinationDir)) {
+      log.warn("Rejected upload with an invalid file name from {}", username);
+      return new ModelAndView(
+          new RedirectView("files", true),
+          new ModelMap().addAttribute("uploadSuccess", NOTHING_TO_UPLOAD));
+    }
+    Files.createDirectories(destinationDir);
     // DO NOT use multipartFile.transferTo(), see
     // https://stackoverflow.com/questions/60336929/java-nio-file-nosuchfileexception-when-file-transferto-is-called
     try (InputStream is = multipartFile.getInputStream()) {
-      var destinationFile = destinationDir.toPath().resolve(multipartFile.getOriginalFilename());
       Files.deleteIfExists(destinationFile);
       Files.copy(is, destinationFile);
     }
-    log.debug("File saved to {}", new File(destinationDir, multipartFile.getOriginalFilename()));
+    log.debug("File saved to {}", destinationFile);
 
     return new ModelAndView(
         new RedirectView("files", true),

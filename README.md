@@ -81,8 +81,8 @@ Los siguientes artefactos se están cerrando en paralelo y se enlazarán aquí a
 
 ```bash
 # Linux / macOS
-./mvnw -DskipTests compile
-./mvnw spring-boot:run
+sh ./mvnw -DskipTests compile
+sh ./mvnw spring-boot:run
 
 # Windows PowerShell
 .\mvnw.cmd -DskipTests compile
@@ -97,39 +97,41 @@ Abrir:
 La aplicación se enlaza por defecto a `127.0.0.1`. Para limpiar datos de ejecuciones anteriores:
 
 ```bash
-./mvnw clean -Pcleanall
+sh ./mvnw clean -Pcleanall
 ```
 
-### 3.3 Construir y ejecutar el contenedor
+### 3.3 Construir y ejecutar el contenedor endurecido
 
-Mientras se integra el Dockerfile endurecido de la Fase 5 (`infra/`), el repositorio incluye el
-`Dockerfile` de la aplicación:
+La imagen se construye con el Dockerfile endurecido de la Fase 5 (`infra/Dockerfile`), que **copia el JAR ya compilado**. Por eso primero hay que generar el JAR con `package` (`compile` no lo genera):
 
 ```bash
-docker build -t webgoat-ssdlc .
-docker run --rm -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 webgoat-ssdlc
+sh ./mvnw -DskipTests package
+docker compose -f infra/docker-compose.yml up -d --build
+docker compose -f infra/docker-compose.yml ps      # esperar a que diga (healthy)
 ```
 
-Los puertos se publican **solo en loopback**. No usar `-p 8080:8080` sin la dirección.
+El compose ejecuta el contenedor con usuario no root, sistema de archivos de solo lectura, `cap_drop: [ALL]`, `no-new-privileges`, límites de recursos y puertos **solo en loopback** (`127.0.0.1:8080` y `127.0.0.1:9090`). Para detenerlo: `docker compose -f infra/docker-compose.yml down`.
+
+No publicar los puertos sin la dirección (`-p 8080:8080`): WebGoat es intencionalmente vulnerable.
 
 ### 3.4 Pruebas y calidad
 
 ```bash
 # Pruebas unitarias y de componente Spring
-./mvnw test
+sh ./mvnw test
 
 # Una clase concreta
-./mvnw -Dtest=ActuatorExposureTaskTest test
+sh ./mvnw -Dtest=ActuatorExposureTaskTest test
 
 # Pruebas unitarias + integración REST + Playwright (perfil start-server)
-./mvnw verify
+sh ./mvnw verify
 
 # Formato y análisis estático del propio proyecto
-./mvnw spotless:check
-./mvnw checkstyle:check
+sh ./mvnw spotless:check
+sh ./mvnw checkstyle:check
 ```
 
-En Windows, sustituir `./mvnw` por `.\mvnw.cmd`.
+En Linux y macOS se invoca con `sh ./mvnw` porque el wrapper está versionado sin permiso de ejecución. En Windows, sustituir `sh ./mvnw` por `.\mvnw.cmd`.
 
 ## 4. Cómo ejecutar el pipeline en CI
 
@@ -137,15 +139,17 @@ El workflow [`.github/workflows/devsecops.yml`](.github/workflows/devsecops.yml)
 **pull request hacia `main`** y manualmente con `workflow_dispatch`. Usa `permissions: contents: read`
 y fija las acciones de terceros por SHA.
 
-| Job | Herramienta | Qué verifica | Estado |
-|---|---|---|---|
-| `secretos` | Gitleaks | Secretos introducidos por los commits del PR (base..head) | ✅ Activo |
-| `sast` | Semgrep + reglas propias | Hallazgos de código en formato SARIF | ✅ Activo |
-| `sca` | Syft + Grype | SBOM CycloneDX y vulnerabilidades críticas | ✅ Activo |
-| `build` | Maven + Docker | JAR e imagen de contenedor como artefacto | ⏳ En integración (Ana Lopez) |
-| `iac` | Checkov / Trivy config + `trivy image` | IaC y capas de la imagen | ⏳ En integración (Christian Sosa) |
-| `dast` | ZAP baseline + `.zap/rules.tsv` | Aplicación levantada y escaneo pasivo | ⏳ En integración (Ana Lopez) |
-| `publicacion` | Artefactos, Dependency-Track, DefectDojo | Reportes consolidados y SBOM | ⏳ En integración (Christian Sosa) |
+| Orden | Job | Herramienta | Bloquea si… | Estado |
+|---|---|---|---|---|
+| 1 | `secretos` | Gitleaks | Hay un secreto en los commits del PR | ✅ Activo |
+| 2 | `sast` | Semgrep + reglas propias (SARIF) | El PR introduce hallazgos ERROR (diff-aware) | ✅ Activo |
+| 3 | `sca` | Syft + Grype (VEX) + Trivy licencias | Critical no aceptado o licencia prohibida | ✅ Activo |
+| 4 | `build` | Maven + Docker (`infra/Dockerfile`) | No compila o no construye la imagen | ✅ Activo |
+| 5 | `iac` | Trivy config, Checkov, KICS, Trivy image | Misconfiguración o CVE por encima del umbral | ✅ Activo |
+| 6 | `dast` | ZAP baseline + `.zap/rules.tsv` | Aparece una regla marcada FAIL | ✅ Activo |
+| 7 | `publicacion` | Artefactos, Dependency-Track, DefectDojo | No bloquea (publica reportes) | ✅ Activo |
+
+`build` espera a `secretos`, `sast` y `sca`; `iac` y `dast` reutilizan la imagen del artefacto `webgoat-image`. Umbrales, justificación y proceso de excepción: [`security/politica-de-bloqueo.md`](security/politica-de-bloqueo.md).
 
 Los reportes de cada etapa se publican como **artefactos** del workflow. La publicación en
 Dependency-Track y DefectDojo solo se ejecuta si existen los secretos `DTRACK_URL`,
@@ -155,6 +159,29 @@ disponible, en `security/defectdojo/`.
 
 > **Regla de gates:** ninguna etapa de seguridad usa `|| true` ni `continue-on-error`. Un gate
 > falla cuando se supera su umbral y su justificación queda en la política de bloqueo.
+
+### 4.1 Ejecutar DAST (ZAP) en local
+
+Solo contra la **instancia propia**. Con el contenedor levantado (sección 3.3), en la misma red de Docker:
+
+```bash
+docker network create zapnet
+docker network connect --alias webgoat zapnet webgoat
+
+# Baseline (igual que el job dast del pipeline)
+docker run --rm --network zapnet \
+  -v "$(pwd)/.zap:/zap/wrk/.zap:ro" -v "$(pwd)/security/dast:/zap/wrk:rw" \
+  ghcr.io/zaproxy/zaproxy:stable \
+  zap-baseline.py -t http://webgoat:8080/WebGoat/login -c .zap/rules.tsv -I -r baseline.html -J baseline.json
+
+# Escaneo autenticado (Automation Framework). Registrar antes un usuario de prueba
+# y exportar ZAP_USER y ZAP_PASS; en Apple Silicon agregar --platform linux/amd64.
+docker run --rm --network zapnet --shm-size=2g -e ZAP_USER -e ZAP_PASS \
+  -v "$(pwd)/.zap:/zap/wrk/.zap:ro" -v "$(pwd)/security/dast:/zap/wrk:rw" \
+  ghcr.io/zaproxy/zaproxy:stable zap.sh -cmd -autorun /zap/wrk/.zap/plan.yaml
+```
+
+Resultados, top 5 y limitaciones: [`security/dast/dast-analisis.md`](security/dast/dast-analisis.md).
 
 ## 5. Remediación y excepciones
 

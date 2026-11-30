@@ -129,6 +129,29 @@ class FileServerTest {
         .andExpect(model().attributeDoesNotExist("uploadSuccess", "uploadFailed"));
   }
 
+  @Test
+  @DisplayName("A file name with path traversal is stored inside the user's own directory")
+  void shouldNotWriteOutsideTheUserDirectory() throws Exception {
+    // Own file server one level below the @TempDir, so that a successful traversal
+    // ("../../evil.txt") would land inside the @TempDir and never in a shared folder.
+    var serverRoot = fileServerLocation.resolve("files");
+    var isolatedServer = new FileServer();
+    ReflectionTestUtils.setField(isolatedServer, "fileLocation", serverRoot.toString());
+    var isolatedMvc = MockMvcBuilders.standaloneSetup(isolatedServer).build();
+    var traversal =
+        new MockMultipartFile(
+            "file", "../../evil.txt", "text/plain", "evil".getBytes(StandardCharsets.UTF_8));
+
+    isolatedMvc
+        .perform(multipart("/fileupload").file(traversal).principal(AUTHENTICATION))
+        .andExpect(status().is3xxRedirection());
+
+    Assertions.assertThat(fileServerLocation.resolve("evil.txt")).doesNotExist();
+    Assertions.assertThat(serverRoot.resolve(USERNAME).resolve("evil.txt"))
+        .content()
+        .isEqualTo("evil");
+  }
+
   private Path userDirectory() {
     return fileServerLocation.resolve(USERNAME);
   }
