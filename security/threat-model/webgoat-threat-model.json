@@ -1,0 +1,1412 @@
+{
+  "version": "2.0",
+  "summary": {
+    "title": "WebGoat + WebWolf - Modelo de amenazas STRIDE (Fase 2)",
+    "owner": "Pablo Siquinajay",
+    "description": "Modelo STRIDE del fork de OWASP WebGoat (Java 25 / Spring Boot 4.x) construido sobre el DFD nivel 1 de security/diseño/dfd.md. Reutiliza los identificadores Pn, Sn, TBn y Fn e incorpora el runtime del contenedor (P0) y los proveedores externos (TB5). Contiene 16 amenazas con al menos una por cada categoria STRIDE.",
+    "id": 0
+  },
+  "detail": {
+    "contributors": [
+      {
+        "name": "Pablo Siquinajay"
+      },
+      {
+        "name": "Ana Lopez"
+      },
+      {
+        "name": "Christian Sosa"
+      }
+    ],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "WebGoat + WebWolf - DFD nivel 1 con limites de confianza",
+        "description": "DFD nivel 1 de security/diseño/dfd.md con los procesos P1-P7, los almacenes S1-S3, los limites TB0-TB4 y los flujos F1-F14, ampliado con el runtime P0, el limite TB5 de terceros y los flujos F15-F16. Las amenazas T-01 a T-16 estan adjuntas al elemento correspondiente.",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.0",
+        "cells": [
+          {
+            "position": { "x": 20, "y": 60 },
+            "size": { "width": 230, "height": 520 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB0 - Equipo cliente no confiable"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000000",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB0 - Equipo cliente no confiable",
+              "description": "Zona del navegador y del host del equipo; su perimetro marca la frontera cliente-aplicacion.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 270, "y": 40 },
+            "size": { "width": 1230, "height": 1060 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 3,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB4 - Contenedor Docker - publicacion 127.0.0.1"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000004",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB4 - Contenedor Docker - publicacion 127.0.0.1",
+              "description": "Perimetro del contenedor que separa la aplicacion del equipo host.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 310, "y": 80 },
+            "size": { "width": 580, "height": 570 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB1 - Contexto WebGoat - :8080"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000001",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB1 - Contexto WebGoat - :8080",
+              "description": "Contexto WebGoat frente a WebWolf y los almacenes: autenticacion, lecciones, mailbox y administracion.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 930, "y": 80 },
+            "size": { "width": 510, "height": 300 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB2 - Contexto WebWolf - :9090"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000002",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB2 - Contexto WebWolf - :9090",
+              "description": "Host de ataque del equipo: callbacks, peticiones capturadas y archivos.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 310, "y": 680 },
+            "size": { "width": 1130, "height": 230 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB3 - Almacenes de datos"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000003",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB3 - Almacenes de datos",
+              "description": "Zona de almacenes frente a los procesos de aplicacion: JDBC, archivos y logs.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 20, "y": 620 },
+            "size": { "width": 230, "height": 320 },
+            "attrs": {
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 2,
+                "strokeDasharray": "10 5",
+                "fill": "transparent",
+                "fillOpacity": 0
+              },
+              "label": {
+                "text": "TB5 - Proveedores externos (terceros)"
+              }
+            },
+            "shape": "trust-boundary-box",
+            "id": "bd000000-0000-4000-8000-000000000005",
+            "zIndex": -50,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "TB5 - Proveedores externos (terceros)",
+              "description": "Servicios de terceros que alimentan la cadena de suministro y el login social.",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 50, "y": 110 },
+            "size": { "width": 160, "height": 70 },
+            "attrs": {
+              "text": { "text": "Estudiante / Atacante" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "actor",
+            "id": "ac000000-0000-4000-8000-000000000001",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Estudiante / Atacante",
+              "description": "Usuario que resuelve lecciones y ejecuta ataques guiados; no confiable.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": { "x": 50, "y": 430 },
+            "size": { "width": 160, "height": 70 },
+            "attrs": {
+              "text": { "text": "Administrador" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "actor",
+            "id": "ac000000-0000-4000-8000-000000000002",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Administrador",
+              "description": "Operador del contenedor y de la cuenta WEBGOAT_ADMIN; semiconfiable con credenciales propias.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": { "x": 40, "y": 660 },
+            "size": { "width": 190, "height": 70 },
+            "attrs": {
+              "text": { "text": "Repositorio de dependencias (Maven Central)" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "actor",
+            "id": "ac000000-0000-4000-8000-000000000003",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Actor",
+              "name": "Repositorio de dependencias (Maven Central)",
+              "description": "Origen de terceros de las dependencias que entran al build; tercero no controlado.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": false
+            }
+          },
+          {
+            "position": { "x": 40, "y": 800 },
+            "size": { "width": 190, "height": 70 },
+            "attrs": {
+              "text": { "text": "OAuth2 GitHub (login social)" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "actor",
+            "id": "ac000000-0000-4000-8000-000000000004",
+            "zIndex": 7,
+            "data": {
+              "type": "tm.Actor",
+              "name": "OAuth2 GitHub (login social)",
+              "description": "Proveedor de identidad externo usado por el login social; solo flujo de salida.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false,
+              "providesAuthentication": true
+            }
+          },
+          {
+            "position": { "x": 350, "y": 130 },
+            "size": { "width": 150, "height": 80 },
+            "attrs": {
+              "text": { "text": "P1 Autenticacion\nform login - OAuth2 - registro" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000001",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P1 Autenticacion",
+              "description": "Form login, login social OAuth2 y registro de usuarios (WebSecurityConfig, RegistrationController).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000001",
+                  "number": 1,
+                  "title": "T-01 - Suplantacion por credenciales debiles y sin limite de intentos",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "El form login y el registro no aplican politica de contrasenas fuertes (minimo de 6 caracteres) ni bloqueo o limite de intentos, por lo que un atacante puede probar credenciales filtradas contra P1 y suplantar a un estudiante o al administrador.",
+                  "mitigation": "Aplicar V2.1.1 (12 caracteres), V2.1.7 (listas de contrasenas filtradas) y V2.2.1 (limite de fallos y bloqueo suave); cubrir con pruebas de integracion y con el escaneo DAST autenticado.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                },
+                {
+                  "id": "7a000000-0000-4000-8000-000000000007",
+                  "number": 7,
+                  "title": "T-07 - Autenticacion y registro sin trazas de auditoria",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Repudiation",
+                  "description": "Las decisiones de autenticacion, registro y bloqueo no se registran con metadatos auditables; un atacante puede negar acciones y el equipo no puede reconstruir un incidente.",
+                  "mitigation": "Registrar eventos de autenticacion y administracion sin credenciales (V7.2.1, V7.1.1), con marca de tiempo, usuario y resultado; cubrir con pruebas y detectar patrones inseguros con Semgrep (job sast).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "position": { "x": 350, "y": 250 },
+            "size": { "width": 150, "height": 80 },
+            "attrs": {
+              "text": { "text": "P2 Motor de lecciones\nCourseConfiguration - Thymeleaf" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000002",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P2 Motor de lecciones",
+              "description": "Renderiza lecciones, menus y pistas; resuelve errores de peticion (container/lessons, Course).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000012",
+                  "number": 12,
+                  "title": "T-12 - Trazas de error con detalles internos al cliente",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Con include-stacktrace=always, los errores del motor de lecciones devuelven trazas, clases y rutas internas al navegador; facilita el reconocimiento del atacante.",
+                  "mitigation": "Configurar server.error.include-stacktrace=never y mensajes genericos (V7.4.1, V7.1.1); corregido en el PR de remediacion y verificado con DAST y revision de propiedades.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                },
+                {
+                  "id": "7a000000-0000-4000-8000-000000000013",
+                  "number": 13,
+                  "title": "T-13 - Operaciones de leccion costosas sin control de tasa",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Denial of service",
+                  "description": "Las lecciones ejecutan consultas y calculos costosos (hashing, fuerza bruta acotada) sin limite de tasa por sesion; un atacante puede saturar la JVM y afectar a todos los usuarios.",
+                  "mitigation": "Aplicar limites de CPU y memoria y timeouts en el compose (job iac), y limites de peticiones por sesion (V2.2.1); validar con pruebas acotadas y ZAP.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "position": { "x": 350, "y": 370 },
+            "size": { "width": 150, "height": 80 },
+            "attrs": {
+              "text": { "text": "P3 Evaluacion de respuestas\nAssignmentEndpoint - AttackResult" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000003",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P3 Evaluacion de respuestas",
+              "description": "Recibe payloads de las lecciones, evalua la respuesta y escribe progreso e intentos.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000004",
+                  "number": 4,
+                  "title": "T-04 - Inyeccion SQL desde lecciones compromete el esquema del usuario",
+                  "status": "Accepted",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Las lecciones de inyeccion concatenan entrada del usuario en SQL; modifican solo el esquema del usuario pero pueden alterar progreso y datos ajenos si el aislamiento falla. Es una vulnerabilidad intencional del material de formacion.",
+                  "mitigation": "Excepcion aceptada con VEX: no se corrige la leccion. Se aisla el esquema por usuario, se acota el alcance y se detecta con Semgrep (job sast) para que no se propague al contenedor.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 350, "y": 490 },
+            "size": { "width": 150, "height": 80 },
+            "attrs": {
+              "text": { "text": "P4 Mailbox\nGET/POST /mail" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000004",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P4 Mailbox",
+              "description": "Envio y lectura del correo interno de las lecciones (MailboxController).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 690, "y": 130 },
+            "size": { "width": 170, "height": 80 },
+            "attrs": {
+              "text": { "text": "P7 Administracion y actuator\n/service/admin/** - /actuator/**" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000007",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P7 Administracion y actuator",
+              "description": "Gestion de usuarios (AdminController) y superficie de gestion de Spring Boot Actuator en el mismo contexto :8080.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000003",
+                  "number": 3,
+                  "title": "T-03 - Suplantacion del administrador con credenciales por defecto",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Spoofing",
+                  "description": "La cuenta administradora se aprovisiona con una contrasena por variable de entorno y sin rotacion; si queda un valor por defecto o se filtra en el repositorio, un atacante accede a /service/admin/** y suplanta al administrador.",
+                  "mitigation": "Exigir un secreto no trivial y rotado para WEBGOAT_ADMIN, prohibir credenciales en el repositorio (job secretos), limitar la publicacion a 127.0.0.1 (job iac) y revisar el alta de usuarios.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                },
+                {
+                  "id": "7a000000-0000-4000-8000-000000000010",
+                  "number": 10,
+                  "title": "T-10 - Actuator expone env y configprops sin autenticacion",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "El actuator publica env y configprops sin autenticacion en el mismo puerto de la aplicacion; revela variables de entorno, rutas y propiedades internas utiles para escalar un ataque.",
+                  "mitigation": "Exponer solo health (y metrics si se requiere), proteger el resto con autenticacion y rol de administrador (V14.5.1, V4.1.1); corregido en el PR de remediacion y verificado con ZAP.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                },
+                {
+                  "id": "7a000000-0000-4000-8000-000000000015",
+                  "number": 15,
+                  "title": "T-15 - Control de acceso quebrado en administracion e IDOR",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "El control de acceso depende de matchers por ruta y de la leccion IDOR; un fallo de autorizacion permite leer o modificar perfiles ajenos o ejecutar acciones administrativas sin el rol WEBGOAT_ADMIN.",
+                  "mitigation": "Aplicar autorizacion por servicio y deny-by-default (V4.1.1), pruebas de integracion de acceso cruzado y DAST autenticado con dos usuarios; mantener IDOR como excepcion de leccion (V4.2.1).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "position": { "x": 960, "y": 150 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "P5 Request Catcher\n/requests" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000005",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P5 Request Catcher",
+              "description": "Captura y muestra las peticiones HTTP que envian las lecciones (webwolf/requests).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 1200, "y": 150 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "P6 File Server\n/fileupload - /files" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000006",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P6 File Server",
+              "description": "Recibe archivos multipart y los sirve por usuario (webwolf/FileServer).",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [],
+              "hasOpenThreats": false
+            }
+          },
+          {
+            "position": { "x": 350, "y": 960 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "P0 Runtime del contenedor\nJVM unica - Docker" },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "process",
+            "id": "9c000000-0000-4000-8000-000000000000",
+            "zIndex": 5,
+            "data": {
+              "type": "tm.Process",
+              "name": "P0 Runtime del contenedor",
+              "description": "Elemento de despliegue anadido al DFD: proceso JVM unico y runtime Docker que hospeda WebGoat y WebWolf y recibe la cadena de suministro.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000016",
+                  "number": 16,
+                  "title": "T-16 - Escape de contenedor por configuracion insegura",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Elevation of privilege",
+                  "description": "Si el contenedor corre como root, con capacidades extra, sin no-new-privileges o con montajes del host, una vulnerabilidad de la aplicacion puede convertirse en ejecucion en el host.",
+                  "mitigation": "UID no root numerico, cap_drop ALL, no-new-privileges, read_only, limites de recursos y digest fijo (V14.5.1); escanear con Checkov/Trivy config e imagen (jobs iac y build).",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true
+            }
+          },
+          {
+            "position": { "x": 350, "y": 760 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "S1 HSQLDB\nusuarios - progreso - correo" },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "store",
+            "id": "57000000-0000-4000-8000-000000000001",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Store",
+              "name": "S1 HSQLDB",
+              "description": "Base HSQLDB embebida: web_goat_user, progreso, correo y esquemas por usuario.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000009",
+                  "number": 9,
+                  "title": "T-09 - Contrasenas almacenadas en texto plano en HSQLDB",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "WebGoat almacena las contrasenas con NoOpPasswordEncoder en texto plano en web_goat_user; cualquier lectura del archivo HSQLDB o de un respaldo expone todas las credenciales.",
+                  "mitigation": "Sustituir por un PasswordEncoder fuerte (bcrypt/Argon2) con migracion de usuarios de prueba (V2.4.1); verificar con pruebas de integracion y SAST, y restringir permisos del archivo de base.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": true,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": { "x": 700, "y": 760 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "S2 Filesystem\nuploads y datos" },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "store",
+            "id": "57000000-0000-4000-8000-000000000002",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Store",
+              "name": "S2 Filesystem",
+              "description": "Archivos subidos por usuario y directorios de datos de la aplicacion.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000014",
+                  "number": 14,
+                  "title": "T-14 - Inundacion de subidas agota el disco del contenedor",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Denial of service",
+                  "description": "Un usuario puede subir archivos de forma repetida al directorio de WebWolf hasta agotar el disco del contenedor, impidiendo escrituras de la base y de las lecciones.",
+                  "mitigation": "Definir cuotas y tamano maximo de subida, limpiar el directorio al reiniciar, montar el root como read_only con volumen acotado (job iac) y alertar por uso de disco.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": false,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "position": { "x": 1050, "y": 760 },
+            "size": { "width": 200, "height": 80 },
+            "attrs": {
+              "text": { "text": "S3 Logs\nsalida estandar" },
+              "topLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              },
+              "bottomLine": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "strokeDasharray": null
+              }
+            },
+            "shape": "store",
+            "id": "57000000-0000-4000-8000-000000000003",
+            "zIndex": 4,
+            "data": {
+              "type": "tm.Store",
+              "name": "S3 Logs",
+              "description": "Salida estandar del contenedor con eventos y trazas de error.",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000008",
+                  "number": 8,
+                  "title": "T-08 - Logs mutables y sin retencion definida",
+                  "status": "Open",
+                  "severity": "Low",
+                  "type": "Repudiation",
+                  "description": "S3 son logs en stdout del contenedor, sin retencion, integridad ni centralizacion; quien tenga acceso al host puede borrarlos o perderlos al recrear el contenedor.",
+                  "mitigation": "Definir retencion y envio a un colector externo, montar logging de solo lectura y documentar el procedimiento en la IaC (job iac); verificar con Checkov/Trivy config.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "hasOpenThreats": true,
+              "isALog": true,
+              "storesCredentials": false,
+              "isEncrypted": false,
+              "isSigned": false
+            }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F1 credenciales (login)",
+              "description": "Credenciales y callback de OAuth2 desde el navegador hacia P1.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000002",
+                  "number": 2,
+                  "title": "T-02 - Credenciales y sesion expuestas en transito HTTP",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Information disclosure",
+                  "description": "F1 transporta credenciales y el JSESSIONID por HTTP sin TLS; la cookie no declara Secure ni SameSite explicito, asi que un atacante en la red puede capturar la sesion y reutilizarla.",
+                  "mitigation": "Habilitar TLS en entornos no locales, marcar la cookie Secure y SameSite Lax/Strict (V3.4.1, V3.4.3) y verificar la cabecera Set-Cookie con ZAP y pruebas de integracion.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000001",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F1 credenciales (login)" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F2 rutas y sesion",
+              "description": "Rutas, parametros y cookies de sesion hacia el motor de lecciones.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000002",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F2 rutas y sesion" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000002" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F3 payloads de leccion",
+              "description": "Payloads de ataque enviados a la evaluacion de respuestas.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000003",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F3 payloads de leccion" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000003" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F4 correo interno",
+              "description": "Lectura y envio de correo del mailbox.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000004",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F4 correo interno" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000004" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F5 peticiones capturadas",
+              "description": "Peticiones con cookies y tokens que las lecciones envian al Request Catcher de WebWolf.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000011",
+                  "number": 11,
+                  "title": "T-11 - Exfiltracion de cookies via request catcher (funcion de leccion)",
+                  "status": "Accepted",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "El Request Catcher de WebWolf muestra las peticiones que las lecciones envian, incluidas cookies y tokens; es el mecanismo didactico de exfiltracion, por lo que el riesgo es intencional.",
+                  "mitigation": "Excepcion aceptada: mantener WebWolf en 127.0.0.1 y con sesion separada (WEBWOLFSESSION), y no usarlo con datos reales; documentado con VEX y verificado en la configuracion de despliegue.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000005",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F5 peticiones capturadas" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000005" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F6 archivos multipart",
+              "description": "Subida de archivos multipart al File Server.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000006",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F6 archivos multipart" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000006" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F7 gestion de usuarios",
+              "description": "Altas, listado y reset de usuarios por el administrador.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTP",
+              "isEncrypted": false,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000007",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F7 gestion de usuarios" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000002" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000007" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F8 credenciales y rol",
+              "description": "Credenciales y rol persistidos por JDBC local.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "JDBC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000008",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F8 credenciales y rol" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F9 catalogo y datos",
+              "description": "Catalogo de lecciones y datos leidos por JDBC local.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "JDBC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000009",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F9 catalogo y datos" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000002" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F10 progreso e intentos",
+              "description": "Progreso e intentos escritos por JDBC local.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "JDBC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000010",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F10 progreso e intentos" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000003" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F11 correo",
+              "description": "Correo interno persistido por JDBC local.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "JDBC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000011",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F11 correo" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000004" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F12 archivos subidos",
+              "description": "Escritura de archivos subidos en el filesystem del contenedor.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Filesystem",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000005",
+                  "number": 5,
+                  "title": "T-05 - Archivos manipulados o path traversal en el servidor de WebWolf",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "El File Server de WebWolf acepta archivos multipart en directorios por usuario; sin limites de tamano, tipo ni resolucion segura de rutas, un atacante puede escribir fuera del directorio o dejar archivos que luego se sirven.",
+                  "mitigation": "Validar tipo y tamano, normalizar rutas con Path y Files, servir sin ejecucion, montar el almacenamiento con read_only y no-new-privileges (job iac); comprobar con DAST y revision.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000012",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F12 archivos subidos" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000006" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000002" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F13 altas y cambios de usuario",
+              "description": "Altas y modificaciones de usuarios persistidas por JDBC local.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "JDBC",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000013",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F13 altas y cambios de usuario" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000007" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000001" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F14 errores y eventos",
+              "description": "Errores, trazas y eventos escritos en la salida estandar del contenedor.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "Logging",
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000014",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F14 errores y eventos" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000003" },
+            "target": { "cell": "57000000-0000-4000-8000-000000000003" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F15 dependencias (build)",
+              "description": "Entrada de dependencias de Maven Central al build de la imagen del runtime.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": true,
+              "threats": [
+                {
+                  "id": "7a000000-0000-4000-8000-000000000006",
+                  "number": 6,
+                  "title": "T-06 - Sustitucion de dependencias en la cadena de suministro",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "F15 representa la entrada de dependencias de Maven Central al build; una version comprometida o un paquete typosquatting puede introducir codigo malicioso en la imagen sin cambiar el codigo fuente.",
+                  "mitigation": "Fijar versiones y digests, generar SBOM CycloneDX con Syft, bloquear con Grype (job sca), publicar en Dependency-Track (job publicacion) y mantener Dependabot.",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "score": ""
+                }
+              ],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000015",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F15 dependencias (build)" } }
+              }
+            ],
+            "source": { "cell": "ac000000-0000-4000-8000-000000000003" },
+            "target": { "cell": "9c000000-0000-4000-8000-000000000000" }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "strokeWidth": 1,
+                "targetMarker": { "name": "block" },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "F16 login social OAuth2",
+              "description": "Salida hacia el proveedor de identidad para el login social.",
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "protocol": "HTTPS",
+              "isEncrypted": true,
+              "isPublicNetwork": true,
+              "hasOpenThreats": false,
+              "threats": [],
+              "isTrustBoundary": false
+            },
+            "id": "f1000000-0000-4000-8000-000000000016",
+            "labels": [
+              {
+                "position": 0.5,
+                "attrs": { "label": { "text": "F16 login social OAuth2" } }
+              }
+            ],
+            "source": { "cell": "9c000000-0000-4000-8000-000000000001" },
+            "target": { "cell": "ac000000-0000-4000-8000-000000000004" }
+          }
+        ]
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "Ana Lopez",
+    "threatTop": 16
+  }
+}
