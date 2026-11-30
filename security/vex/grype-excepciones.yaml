@@ -1,0 +1,21 @@
+# Excepciones aceptadas para el gate SCA (Grype) - Responsable: Christian Sosa
+#
+# Se pasa a anchore/scan-action con "config:" junto con el VEX (security/vex/vex-webgoat.json).
+# Cada regla esta acotada a paquete + version exactos: si cambia la version, o aparece un
+# Critical en cualquier otro componente, el gate vuelve a fallar.
+#
+# Proceso de alta de una excepcion: security/remediacion.md (seccion "Excepciones").
+
+ignore:
+  # XStream 1.4.5 es la vulnerabilidad que ensena la leccion "Vulnerable Components"
+  # (POST /WebGoat/VulnerableComponents/attack1). pom.xml la marca como
+  # "do not update necessary for lesson" y AGENTS.md prohibe actualizarla.
+  # Riesgo aceptado con control compensatorio: despliegue solo en 127.0.0.1
+  # (infra/docker-compose.yml), contenedor sin privilegios y read-only.
+  # Detalle por CVE: security/sca-priorizacion.md y VEX "affected" en security/vex/.
+  - reason: "Riesgo aceptado: XStream 1.4.5 es intencional para la leccion Vulnerable Components (do not update). Ver security/remediacion.md#3-excepciones"
+    package:
+      name: xstream
+      version: 1.4.5
+      type: java-archive
+
