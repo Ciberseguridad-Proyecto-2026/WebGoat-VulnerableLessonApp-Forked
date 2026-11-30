@@ -42,18 +42,28 @@ Pipeline: [`.github/workflows/devsecops.yml`](../.github/workflows/devsecops.yml
 | Gate | Prueba | Evidencia |
 |---|---|---|
 | `dast` | En una rama temporal se marcó la regla 10020 como FAIL: el job terminó con `FAIL-NEW: 1` y código 1 (run 46175544031) | [dast-05](dast/capturas/dast-05-gate-falla-regla-10020.png), [pipeline-03](pipeline/capturas/pipeline-03-run-dast-bloqueado.png) |
-| `sast` | Antes del cambio a diff-aware, el gate fallaba con `22 hallazgo(s) de severidad ERROR`. Con diff-aware pasa en un PR limpio (0 nuevos) | [pipeline-05](pipeline/capturas/pipeline-05-sast-diff-aware-verde.png) |
+| `sast` | PR de demostración #35: una SQL injection nueva hace fallar el gate diff-aware con 3 hallazgos ERROR (uno de la regla propia `webgoat-sqli-concatenacion-statement`); `build`, `iac` y `dast` quedan *skipped*. En un PR limpio pasa (0 nuevos) | [pipeline-10](pipeline/capturas/pipeline-10-demo-sast-bloquea.png), [pipeline-05](pipeline/capturas/pipeline-05-sast-diff-aware-verde.png) |
 | `sca` | Falla con Critical no aceptado (XStream y Tomcat antes de #17 y #23) | [pipeline-04](pipeline/capturas/pipeline-04-pr-build-dast-checks.png) |
 
 ## 5. Protección de la rama `main`
 
+Configurada por el administrador del repositorio según esta política.
+
 | Regla | Configuración |
 |---|---|
 | Pull request obligatorio | Sí, nadie sube directo a `main` |
-| Aprobaciones requeridas | 2, de integrantes distintos al autor |
+| Aprobaciones requeridas | 2, de integrantes distintos al autor; se descartan al subir commits nuevos |
 | Checks obligatorios | `secretos`, `sast`, `sca`, `build`, `iac`, `dast`, `publicacion` |
-| Rama actualizada antes del merge | Sí |
-| Bypass | No permitido desde el 30-nov-2026 |
+| Rama actualizada antes del merge | Sí (un PR desactualizado queda `BEHIND` y no se puede mergear) |
+| Bypass | **No permitido**, ni siquiera para administradores |
+
+![Pull request y 2 aprobaciones obligatorias](pipeline/capturas/pipeline-07-proteccion-rama-pr-aprobaciones.jpeg)
+
+![Los 7 checks obligatorios](pipeline/capturas/pipeline-08-proteccion-rama-7-checks.jpeg)
+
+![Sin bypass](pipeline/capturas/pipeline-09-proteccion-rama-sin-bypass.jpeg)
+
+**Comprobación:** después de activarla, los PRs #34 y #36 quedaron `BEHIND` al mergearse otros PRs, y GitHub no permitió mergearlos hasta actualizarlos y volver a pasar los 7 checks.
 
 ## 6. Proceso de excepción
 
