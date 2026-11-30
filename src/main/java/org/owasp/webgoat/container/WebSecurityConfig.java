@@ -69,7 +69,10 @@ public class WebSecurityConfig {
             })
         .logout(logout -> logout.deleteCookies("JSESSIONID").invalidateHttpSession(true))
         .csrf(csrf -> csrf.disable())
-        .headers(headers -> headers.disable())
+        // Remediacion DAST (ZAP 10020, 10021): se reactivan las cabeceras por defecto de
+        // Spring Security. X-Frame-Options en SAMEORIGIN porque la UI usa iframes del mismo
+        // origen (jquery.form). Sin CSP: la UI y las lecciones de XSS usan scripts inline.
+        .headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()))
         .exceptionHandling(
             handling ->
                 handling.authenticationEntryPoint(new AjaxAuthenticationEntryPoint("/login")))
