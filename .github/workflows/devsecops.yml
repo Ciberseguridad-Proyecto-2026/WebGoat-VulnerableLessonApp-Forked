@@ -3,11 +3,13 @@
 # Jobs:
 #   secretos    -> [Ana Lopez] Gitleaks sobre los commits del PR (falla si hay secretos)
 #   sast        -> [Ana Lopez] Semgrep + reglas propias, SARIF artifact (falla con ERROR)
-#   sca         -> [Christian Sosa] Syft SBOM (CycloneDX) + Grype gate (falla con Critical)
+#   sca         -> [Christian Sosa] Syft SBOM (CycloneDX) + Grype con VEX (falla con Critical no aceptado)
+#                  + licencias con Trivy (falla con licencia prohibida)
 #   build       -> [Ana Lopez] JAR + imagen de contenedor (infra/Dockerfile) como artefacto
 #   iac         -> [Christian Sosa] Trivy config + Checkov + KICS sobre infra/ y trivy image
 #   dast        -> [Ana Lopez] App como servicio + ZAP baseline con .zap/rules.tsv
-#   publicacion -> [Christian Sosa] Artefactos, SBOM a Dependency-Track, hallazgos a DefectDojo (pendiente)
+#   publicacion -> [Christian Sosa] Reportes consolidados, SBOM a Dependency-Track y hallazgos
+#                  a DefectDojo (solo si los secrets estan configurados)
 #
 # Every third-party action is pinned to a full commit SHA (tag in the trailing comment)
 # so Dependabot (github-actions ecosystem) can propose reviewed upgrades.
@@ -578,7 +580,7 @@ jobs:
             "${ZAP_IMAGE}" \
             zap-baseline.py -t "${TARGET_URL}" \
               -c .zap/rules.tsv -I \
-              -r zap-baseline.html -J zap-baseline.json
+              -r zap-baseline.html -J zap-baseline.json -x zap-baseline.xml
 
       - name: Resumen ZAP
         if: always()
@@ -601,9 +603,70 @@ jobs:
           path: |
             zap-out/zap-baseline.html
             zap-out/zap-baseline.json
+            zap-out/zap-baseline.xml
           if-no-files-found: warn
           retention-days: 14
 
       - name: WebGoat logs (solo si falla)
         if: failure()
         run: docker logs --tail 200 webgoat
+
+  # ---------------------------------------------------------------------------
+  # publicacion - reportes consolidados + Dependency-Track + DefectDojo
+  # Corre despues de las 6 etapas anteriores (aunque alguna falle, para no perder
+  # la evidencia). Sube el SBOM y el VEX a Dependency-Track y los hallazgos a
+  # DefectDojo solo si los secrets DTRACK_URL / DTRACK_API_KEY y DEFECTDOJO_URL /
+  # DEFECTDOJO_TOKEN estan configurados; si no, lo indica y no falla.
+  # El mismo script se usa en local para la demo: security/defectdojo/README.md
+  # ---------------------------------------------------------------------------
+  publicacion:
+    name: publicacion
+    needs: [secretos, sast, sca, build, iac, dast]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      DTRACK_URL: ${{ secrets.DTRACK_URL }}
+      DTRACK_API_KEY: ${{ secrets.DTRACK_API_KEY }}
+      DEFECTDOJO_URL: ${{ secrets.DEFECTDOJO_URL }}
+      DEFECTDOJO_TOKEN: ${{ secrets.DEFECTDOJO_TOKEN }}
+      DD_ENGAGEMENT: "CI devsecops"
+    steps:
+      - name: Checkout (script de publicacion y VEX)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Descargar reportes de todas las etapas
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: reportes
+
+      - name: Consolidar reportes
+        run: |
+          # La imagen no es un reporte: se descarta del paquete consolidado.
+          rm -rf reportes/webgoat-image
+          {
+            echo "## Reportes consolidados (artefacto reportes-devsecops)"
+            echo ""
+            echo "| Etapa (artefacto) | Archivo |"
+            echo "|---|---|"
+            find reportes -type f | sort | sed -E 's#^reportes/([^/]+)/(.*)$#| \1 | `\2` |#'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Subir reportes consolidados
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reportes-devsecops
+          path: reportes/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publicar en Dependency-Track y DefectDojo (si hay secrets)
+        env:
+          DD_BRANCH: ${{ github.head_ref || github.ref_name }}
+          DD_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          DD_BUILD_ID: ${{ github.run_id }}
+        run: bash security/defectdojo/publicar-reportes.sh reportes
