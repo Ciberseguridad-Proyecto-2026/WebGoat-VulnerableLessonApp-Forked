@@ -412,7 +412,15 @@ Todos los reportes del pipeline se importan en **DefectDojo** (producto `OWASP W
 
 Estado actual: 7 tests en el engagement *Demo local* (Gitleaks, Semgrep, Trivy image, Trivy config, Checkov, KICS y ZAP) y un engagement de **línea base** con el estado previo al endurecimiento.
 
-*[Insertar capturas: `security/defectdojo/capturas/02-engagement-demo-local.png` y `04-commons-lang3-mitigado.png`]*
+![DefectDojo — producto OWASP WebGoat](../defectdojo/capturas/01-producto-webgoat.png)
+
+![DefectDojo — engagement "Demo local" con los 7 tests](../defectdojo/capturas/02-engagement-demo-local.png)
+
+![DefectDojo — hallazgos activos](../defectdojo/capturas/03-hallazgos-activos.png)
+
+![DefectDojo — hallazgo commons-lang3 marcado como mitigado al reimportar](../defectdojo/capturas/04-commons-lang3-mitigado.png)
+
+![DefectDojo — engagement de línea base (antes del endurecimiento)](../defectdojo/capturas/06-linea-base-antes.png)
 
 ### 7.2 Hallazgos corregidos
 
@@ -441,6 +449,8 @@ Regla aplicada: **no se corrigen las vulnerabilidades intencionales de las lecci
 | Código de las lecciones (SQLi, XSS…) | Objetivo de formación | Gate SAST *diff-aware* | `sast-analisis.md`, `politica-de-bloqueo.md` |
 
 Toda excepción se da de alta por PR revisado, acotada (nunca se desactiva una herramienta entera) y con vencimiento. Detalle: `security/remediacion.md`.
+
+![DefectDojo — riesgo aceptado de XStream con vencimiento](../defectdojo/capturas/05-riesgo-aceptado-xstream.png)
 
 ## 8. Plan de pentest
 
@@ -502,7 +512,10 @@ Se repitió la evaluación de la Fase 0 con la misma tabla y escala.
 | Operaciones | 2 | 3 | 4 |
 | **Total** | **6 / 45** | **24 / 45** | **23 / 45** |
 
-*[Insertar el gráfico de `security/madurez-final.md`. Confirmar los valores contra `main` el 1-dic.]*
+> **Cómo confirmar los valores (1-dic).** Comparar esta tabla contra `security/madurez-final.md` §2. El
+> total publicado corresponde a **al congelamiento**: **6/45 → 24/45**, con Verificación en 6/9. Si el
+> escaneo DAST autenticado de Ana Lopez no estuviera ejecutado/mergeado, Verificación queda en 5/9 y el
+> total en **23/45**. El gráfico de barras comparativo (Mermaid) está en `security/madurez-final.md` §2.
 
 El mayor salto está en **Implementación** (pipeline con gates, SBOM, IaC endurecida y DefectDojo). **Operaciones** es la única función por debajo del objetivo: la gestión de incidentes sigue en nivel 0 y se declara como brecha.
 
