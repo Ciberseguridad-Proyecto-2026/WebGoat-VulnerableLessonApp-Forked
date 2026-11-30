@@ -1,0 +1,137 @@
+{
+	"kics_version": "v2.1.20",
+	"files_scanned": 2,
+	"lines_scanned": 54,
+	"files_parsed": 2,
+	"lines_parsed": 49,
+	"lines_ignored": 5,
+	"files_failed_to_scan": 0,
+	"queries_total": 69,
+	"queries_failed_to_execute": 0,
+	"queries_failed_to_compute_similarity_id": 0,
+	"scan_id": "console",
+	"severity_counters": {
+		"CRITICAL": 0,
+		"HIGH": 0,
+		"INFO": 0,
+		"LOW": 1,
+		"MEDIUM": 3,
+		"TRACE": 0
+	},
+	"total_counter": 4,
+	"total_bom_resources": 0,
+	"start": "2026-11-29T20:46:10.1695363Z",
+	"end": "2026-11-29T20:46:10.891075029Z",
+	"paths": [
+		"/path"
+	],
+	"queries": [
+		{
+			"query_name": "Container Capabilities Unrestricted",
+			"query_id": "ce76b7d0-9e77-464d-b86f-c5c48e03e22d",
+			"query_url": "https://docs.docker.com/compose/compose-file/compose-file-v3/#cap_add-cap_drop",
+			"severity": "MEDIUM",
+			"platform": "DockerCompose",
+			"cwe": "400",
+			"risk_score": "6.8",
+			"cloud_provider": "COMMON",
+			"category": "Resource Management",
+			"experimental": false,
+			"description": "Some capabilities are not needed in certain (or any) containers. Make sure that you only add capabilities that your container needs. Drop unnecessary capabilities as well.",
+			"description_id": "1ddab108",
+			"files": [
+				{
+					"file_name": "../../path/docker-compose.yml",
+					"similarity_id": "41e269a3e5cc05e7d339ff56d108030b0a4534e337b9e06b2b0b1c20530d7199",
+					"line": 6,
+					"issue_type": "MissingAttribute",
+					"search_key": "services.webgoat",
+					"search_line": 6,
+					"search_value": "",
+					"expected_value": "Docker compose file to have 'cap_drop' attribute",
+					"actual_value": "Docker compose file doesn't have 'cap_drop' attribute. Make sure your container only has necessary capabilities."
+				}
+			]
+		},
+		{
+			"query_name": "Healthcheck Not Set",
+			"query_id": "698ed579-b239-4f8f-a388-baa4bcb13ef8",
+			"query_url": "https://docs.docker.com/compose/compose-file/compose-file-v3/#healthcheck",
+			"severity": "MEDIUM",
+			"platform": "DockerCompose",
+			"cwe": "703",
+			"risk_score": "5.1",
+			"cloud_provider": "COMMON",
+			"category": "Availability",
+			"experimental": false,
+			"description": "Check containers periodically to see if they are running properly.",
+			"description_id": "449b7c5c",
+			"files": [
+				{
+					"file_name": "../../path/docker-compose.yml",
+					"similarity_id": "4bcce6fdcf79eb6432bd846333cd83b40cc228ba810f78c0b10c98d612f7c913",
+					"line": 6,
+					"issue_type": "MissingAttribute",
+					"search_key": "services.webgoat",
+					"search_line": 6,
+					"search_value": "",
+					"expected_value": "Healthcheck should be defined.",
+					"actual_value": "Healthcheck is not defined."
+				}
+			]
+		},
+		{
+			"query_name": "Security Opt Not Set",
+			"query_id": "610e266e-6c12-4bca-9925-1ed0cd29742b",
+			"query_url": "https://docs.docker.com/compose/compose-file/compose-file-v3/#security_opt",
+			"severity": "MEDIUM",
+			"platform": "DockerCompose",
+			"cwe": "693",
+			"risk_score": "5.5",
+			"cloud_provider": "COMMON",
+			"category": "Resource Management",
+			"experimental": false,
+			"description": "Attribute 'security_opt' should be defined.",
+			"description_id": "83fb7a65",
+			"files": [
+				{
+					"file_name": "../../path/docker-compose.yml",
+					"similarity_id": "2d50e61025320faf3ef90d4f980239cec6292c6a5f2b959ae4eb188a62cd6c32",
+					"line": 6,
+					"issue_type": "MissingAttribute",
+					"search_key": "services.webgoat",
+					"search_line": 6,
+					"search_value": "",
+					"expected_value": "Docker compose file to have 'security_opt' attribute",
+					"actual_value": "Docker compose file does not have 'security_opt' attribute"
+				}
+			]
+		},
+		{
+			"query_name": "Chown Flag Exists",
+			"query_id": "aa93e17f-b6db-4162-9334-c70334e7ac28",
+			"query_url": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/",
+			"severity": "LOW",
+			"platform": "Dockerfile",
+			"cwe": "282",
+			"risk_score": "4.6",
+			"category": "Best Practices",
+			"experimental": false,
+			"description": "It is considered a best practice for every executable in a container to be owned by the root user even if it is executed by a non-root user, only execution permissions are required on the file, not ownership",
+			"description_id": "ba0a34dc",
+			"files": [
+				{
+					"file_name": "../../path/Dockerfile",
+					"similarity_id": "b19889947205f69fadba699b19b65859e67774ccf04e455c210005e2ca732b2e",
+					"line": 14,
+					"issue_type": "IncorrectValue",
+					"search_key": "FROM={{docker.io/eclipse-temurin:25-jdk-noble}}.{{COPY --chown=webgoat target/webgoat-*.jar /home/webgoat/webgoat.jar}}",
+					"search_line": -1,
+					"search_value": "",
+					"expected_value": "The 'Dockerfile' shouldn´t contain the 'chown' flag",
+					"actual_value": "The 'Dockerfile' contains the 'chown' flag"
+				}
+			]
+		}
+	]
+}
