@@ -66,7 +66,9 @@ Estado actual: 7 tests en el engagement *Demo local* (Gitleaks, Semgrep, Trivy i
 | R-04 | `COPY --chown` del JAR | KICS | JAR escribible por la app → de root, `0444` | IaC hardening |
 | R-05 | CVEs del SO de la imagen | Trivy image | 242 → 4 | IaC hardening |
 | R-06 | CVE-2025-48924 commons-lang3 | Grype / Trivy | 3.14.0 → 3.20.0 (DD-41 mitigado) | commons-lang3 |
-| R-07 a R-10 | Actuator, configuración, cabeceras DAST y SAST fuera de las lecciones | — | *[completan Pablo Siquinajay y Ana Lopez]* | *[2 PRs cada uno]* |
+| R-07, R-08 | Actuator `env`/`configprops` públicos y stack traces | Revisión de configuración + DAST | Verificado con `curl`; se cierra con el PR de Pablo Siquinajay | *[PR de Pablo]* |
+| R-09 | Cabeceras de seguridad desactivadas en el contenedor | ZAP | 10020: 4 → 0 · 10021: 5 → 0 | #32 (Ana Lopez) |
+| R-10 | Path traversal en la subida de archivos de WebWolf | Semgrep | 1 ERROR → 0; test de exploit falla → pasa | #33 (Ana Lopez) |
 
 Regla aplicada: **no se corrigen las vulnerabilidades intencionales de las lecciones**. Las correcciones van al contenedor, la configuración, la infraestructura y las dependencias no marcadas `do not update`.
 
@@ -98,7 +100,7 @@ Se repitió la evaluación de la Fase 0 con la misma tabla y escala.
 | Operaciones | 2 | 3 | 4 |
 | **Total** | **6 / 45** | **24 / 45** | **23 / 45** |
 
-*[Insertar el gráfico de `security/madurez-final.md`. Confirmar los valores contra `main` el 1-dic.]*
+*[Insertar el gráfico de `security/madurez-final.md`. Valores confirmados contra `main` el 1-dic.]*
 
 El mayor salto está en **Implementación** (pipeline con gates, SBOM, IaC endurecida y DefectDojo). **Operaciones** es la única función por debajo del objetivo: la gestión de incidentes sigue en nivel 0 y se declara como brecha.
 
