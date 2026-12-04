@@ -235,7 +235,7 @@ jobs:
 
       # Informativo: todos los hallazgos, sin VEX ni excepciones (no es el gate).
       - name: Scan SBOM completo (Grype, informativo)
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           sbom: sbom.cdx.json
           fail-build: false
@@ -246,7 +246,7 @@ jobs:
       # Sin "|| true" ni continue-on-error.
       - name: Scan SBOM (Grype gate con VEX, severity-cutoff critical)
         id: grype
-        uses: anchore/scan-action@27805bf3b4e84b4a5c980df22ed233c00390a439 # v7.4.2
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
         with:
           sbom: sbom.cdx.json
           fail-build: true
